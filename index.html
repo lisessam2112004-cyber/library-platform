@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة علم المكتبات والمعلومات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   منصة علم المكتبات والمعلومات
+   style.css
+══════════════════════════════════════ */
+
+:root {
+  --bg:#0c0f18; --s1:#131826; --s2:#1a2035; --s3:#212840;
+  --gold:#d4a843; --gold2:#f0c96a; --teal:#1a9b8a; --teal2:#25c4af;
+  --red:#c94040; --border:#2a3349; --text:#e4e8f4; --muted:#7a8399;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:var(--s1); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* ── HEADER ── */
+.hdr { background:var(--s1); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; }
+.hdr-inner { max-width:1600px; margin:0 auto; padding:0 18px; display:flex; align-items:center; height:58px; gap:14px; }
+.lmark { width:36px; height:36px; background:linear-gradient(135deg,var(--gold),var(--gold2)); border-radius:7px; display:flex; align-items:center; justify-content:center; font-family:'Amiri',serif; font-size:19px; color:#1a1200; font-weight:700; flex-shrink:0; }
+.ltxt h1 { font-size:14px; color:var(--gold); font-weight:700; }
+.ltxt p { font-size:10px; color:var(--muted); direction:ltr; }
+.nav { display:flex; gap:2px; margin-right:auto; overflow-x:auto; padding:6px 0; }
+.nav::-webkit-scrollbar { display:none; }
+.nb { background:none; border:none; color:var(--muted); padding:6px 12px; border-radius:6px; cursor:pointer; font-family:'Cairo',sans-serif; font-size:12px; font-weight:600; white-space:nowrap; transition:.18s; }
+.nb:hover { color:var(--text); background:var(--s3); }
+.nb.on { color:var(--gold); background:rgba(212,168,67,.1); border:1px solid rgba(212,168,67,.2); }
+
+/* ── LAYOUT ── */
+.app { max-width:1600px; margin:0 auto; padding:22px 18px; }
+.panel { display:none; animation:fu .25s ease; }
+.panel.on { display:block; }
+@keyframes fu { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── CARDS ── */
+.card { background:var(--s1); border:1px solid var(--border); border-radius:11px; padding:20px; margin-bottom:16px; }
+.ch { font-family:'Amiri',serif; font-size:17px; color:var(--gold); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:9px; }
+
+/* ── GRID ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:13px; }
+.g4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:13px; }
+.fg { display:flex; flex-direction:column; gap:5px; }
+
+/* ── FORMS ── */
+label { font-size:11.5px; font-weight:600; color:var(--muted); }
+input, textarea, select { background:var(--s2); border:1.5px solid var(--border); border-radius:7px; padding:8px 12px; font-family:'Cairo',sans-serif; font-size:13px; color:var(--text); transition:.18s; width:100%; text-align:right; direction:rtl; }
+input:focus, textarea:focus, select:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 2px rgba(26,155,138,.1); }
+textarea { resize:vertical; min-height:72px; }
+select option { background:var(--s2); }
+.ltr { direction:ltr; text-align:left; }
+
+/* ── BUTTONS ── */
+.btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:7px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; transition:.18s; white-space:nowrap; }
+.btn:hover { transform:translateY(-1px); }
+.bt { background:var(--teal); color:#fff; box-shadow:0 2px 10px rgba(26,155,138,.25); }
+.bt:hover { background:var(--teal2); }
+.bg { background:var(--gold); color:#1a1200; box-shadow:0 2px 10px rgba(212,168,67,.25); }
+.bg:hover { background:var(--gold2); }
+.bo { background:transparent; border:1.5px solid var(--border); color:var(--muted); }
+.bo:hover { border-color:var(--teal); color:var(--teal2); }
+.bsm { padding:7px 13px; font-size:12px; }
+.brow { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
+
+/* ── RESULT BOX ── */
+.rbox { background:#080b12; border:1px solid var(--border); border-radius:9px; padding:16px; font-family:'Courier New',monospace; font-size:12.5px; color:#c0c8de; line-height:1.9; direction:ltr; text-align:left; max-height:580px; overflow-y:auto; display:none; margin-top:14px; }
+.rbox.on { display:block; animation:fu .25s ease; }
+.rtag { color:#79c0ff; font-weight:700; }
+.rind { color:#ffa657; }
+.rsub { color:#c0c8de; }
+.rcm { color:#3a4560; }
+.rh { color:var(--gold); font-family:'Cairo',sans-serif; font-size:13px; margin-bottom:9px; padding-bottom:7px; border-bottom:1px solid #1a2030; }
+
+/* ── TABS ── */
+.tabs { display:flex; gap:5px; margin-bottom:16px; flex-wrap:wrap; }
+.tab { padding:6px 14px; border-radius:6px; border:1.5px solid var(--border); background:transparent; font-family:'Cairo',sans-serif; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; transition:.18s; }
+.tab.on, .tab:hover { background:var(--teal); border-color:var(--teal); color:#fff; }
+
+/* ── SECTION TITLES ── */
+.stitle { font-family:'Amiri',serif; font-size:25px; color:var(--gold); margin-bottom:5px; }
+.ssub { font-size:13px; color:var(--muted); margin-bottom:18px; }
+
+/* ── NOTES ── */
+.inote { background:rgba(26,155,138,.07); border:1px solid rgba(26,155,138,.2); border-radius:7px; padding:9px 13px; font-size:12px; color:var(--teal2); margin-bottom:13px; }
+.wnote { background:rgba(212,168,67,.07); border:1px solid rgba(212,168,67,.2); border-radius:7px; padding:9px 13px; font-size:12px; color:var(--gold); margin-bottom:13px; }
+.enote { background:rgba(201,64,64,.07); border:1px solid rgba(201,64,64,.2); border-radius:7px; padding:9px 13px; font-size:12px; color:#f08080; margin-bottom:13px; }
+
+/* ── CLASSIFICATION ── */
+.cr { display:grid; grid-template-columns:repeat(5,1fr); gap:11px; margin-top:14px; }
+.cb { background:var(--s2); border:1px solid var(--border); border-radius:9px; padding:14px; text-align:center; }
+.cb.hl { border-color:rgba(212,168,67,.4); background:rgba(212,168,67,.05); }
+.cnum { font-family:'Courier New',monospace; font-size:20px; color:var(--gold); font-weight:700; margin:6px 0; direction:ltr; }
+.clbl { font-size:10.5px; color:var(--muted); font-weight:600; }
+.csrc { font-size:9.5px; color:var(--teal2); margin-top:4px; }
+
+/* ── MARC ── */
+.mb { background:var(--s2); border:1px solid var(--border); border-radius:7px; padding:13px; margin-bottom:9px; }
+.mbt { font-size:11.5px; font-weight:700; color:var(--teal2); margin-bottom:9px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.tp { background:rgba(26,155,138,.18); color:var(--teal2); padding:1px 6px; border-radius:3px; font-family:monospace; font-size:11px; }
+
+/* ── DUBLIN CORE ── */
+.dci { border:1px solid var(--border); border-radius:7px; margin-bottom:7px; overflow:hidden; }
+.dch { display:flex; align-items:center; gap:9px; padding:10px 13px; background:var(--s2); cursor:pointer; transition:.15s; }
+.dch:hover { background:var(--s3); }
+.dcn { background:var(--gold); color:#1a1200; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; flex-shrink:0; }
+.dcname { font-weight:700; font-size:12.5px; flex:1; }
+.dctag { font-family:monospace; font-size:10px; color:var(--teal2); }
+.dcnat { font-size:10px; padding:2px 7px; border-radius:9px; font-weight:700; }
+.dcm { background:rgba(212,168,67,.13); color:var(--gold); }
+.dco { background:rgba(26,155,138,.13); color:var(--teal2); }
+.dcb { padding:13px; display:none; }
+.dcb.on { display:block; }
+.dcmeta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; font-size:11px; margin-bottom:11px; color:var(--muted); }
+.dcmeta strong { color:var(--text); display:block; margin-bottom:1px; }
+
+/* ── SEARCH ── */
+.slibs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.slib { background:var(--s1); border:1.5px solid var(--border); border-radius:11px; padding:20px; text-align:center; transition:.2s; }
+.slib:hover { border-color:var(--teal); }
+.sicon { font-size:36px; margin-bottom:10px; }
+.sname { font-size:15px; font-weight:700; color:var(--gold); margin-bottom:4px; }
+.surl { font-size:11px; color:var(--teal2); margin-bottom:8px; direction:ltr; }
+.sdesc { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+
+/* ── TRANSLATE ── */
+.twrap { display:grid; grid-template-columns:1fr 50px 1fr; gap:12px; align-items:start; }
+.tarr { display:flex; align-items:center; justify-content:center; padding-top:28px; font-size:20px; color:var(--gold); cursor:pointer; }
+
+/* ── GLOSSARY ── */
+.gg { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:7px; }
+.gi { background:var(--s2); border:1px solid var(--border); border-radius:6px; padding:9px 11px; display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer; transition:.15s; }
+.gi:hover { border-color:var(--teal); }
+.gar { font-weight:700; font-size:12.5px; }
+.gen { font-style:italic; color:var(--teal2); font-size:11.5px; direction:ltr; }
+
+/* ── NOTEPAD ── */
+.npad { background:#0a0d14; border:1.5px solid var(--border); border-radius:7px; padding:16px; font-family:'Courier New',monospace; font-size:13px; color:#c0c8de; min-height:400px; resize:vertical; width:100%; line-height:1.75; direction:ltr; text-align:left; }
+.etb { background:var(--s2); border:1px solid var(--border); color:var(--muted); padding:4px 9px; border-radius:4px; font-size:11px; font-family:monospace; cursor:pointer; transition:.15s; }
+.etb:hover { border-color:var(--teal); color:var(--teal2); }
+
+/* ── WINISIS ── */
+.fdth { display:grid; grid-template-columns:80px 1fr 130px 110px 36px; gap:7px; padding:7px 9px; background:var(--s3); border-radius:6px 6px 0 0; font-size:11px; font-weight:700; color:var(--muted); }
+.fdtr { display:grid; grid-template-columns:80px 1fr 130px 110px 36px; gap:7px; padding:5px 3px; border-bottom:1px solid var(--border); align-items:center; }
+.fdtr input, .fdtr select { padding:5px 8px; font-size:11.5px; }
+
+/* ── ASK / CHAT ── */
+.chat { display:flex; flex-direction:column; height:500px; border:1px solid var(--border); border-radius:11px; overflow:hidden; }
+.cmsg { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:11px; background:var(--bg); }
+.msg { max-width:80%; padding:10px 14px; border-radius:11px; font-size:13px; line-height:1.7; }
+.mu { background:var(--teal); color:#fff; align-self:flex-start; border-radius:11px 11px 11px 3px; }
+.ma { background:var(--s2); border:1px solid var(--border); align-self:flex-end; border-radius:11px 11px 3px 11px; }
+.cin { background:var(--s1); border-top:1px solid var(--border); padding:11px 13px; display:flex; gap:9px; }
+.cin input { border-radius:18px; padding:8px 15px; }
+.dots { display:inline-flex; gap:3px; align-items:center; }
+.dots span { width:5px; height:5px; background:var(--teal2); border-radius:50%; animation:d .7s infinite; }
+.dots span:nth-child(2) { animation-delay:.2s; }
+.dots span:nth-child(3) { animation-delay:.4s; }
+@keyframes d { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+.qbs { display:flex; gap:7px; flex-wrap:wrap; margin-top:9px; }
+.qb { background:var(--s2); border:1px solid var(--border); color:var(--muted); padding:5px 12px; border-radius:18px; font-size:11px; font-family:'Cairo',sans-serif; cursor:pointer; transition:.15s; }
+.qb:hover { border-color:var(--teal); color:var(--teal2); }
+
+/* ── HERO / HOME ── */
+.hero { background:linear-gradient(135deg,var(--s1),var(--bg)); border:1px solid var(--border); border-radius:12px; padding:36px 28px; text-align:center; margin-bottom:22px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 25% 50%,rgba(212,168,67,.06),transparent 60%),radial-gradient(ellipse at 75% 50%,rgba(26,155,138,.06),transparent 60%); }
+.hc { position:relative; }
+.hero h2 { font-family:'Amiri',serif; font-size:36px; color:var(--gold); margin-bottom:9px; }
+.hero p { color:var(--muted); font-size:13.5px; line-height:1.8; max-width:580px; margin:0 auto 20px; }
+.pills { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; }
+.pill { background:rgba(255,255,255,.04); border:1px solid var(--border); color:var(--muted); padding:4px 12px; border-radius:18px; font-size:11px; }
+.hcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:13px; }
+.hcard { background:var(--s1); border:1px solid var(--border); border-radius:11px; padding:18px; cursor:pointer; transition:.22s; }
+.hcard:hover { transform:translateY(-3px); border-color:var(--teal); }
+.hcard .ic { font-size:30px; margin-bottom:10px; }
+.hcard h3 { font-size:14px; color:var(--gold); margin-bottom:5px; }
+.hcard p { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── SPINNER ── */
+.spin { width:14px; height:14px; border:2px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:sp .6s linear infinite; display:inline-block; }
+@keyframes sp { to{transform:rotate(360deg)} }
+
+/* ── AI BOX ── */
+.ai-box { background:var(--s2); border:1px solid var(--border); border-radius:8px; padding:14px; margin-top:12px; font-size:13px; line-height:1.7; display:none; }
+.ai-box.on { display:block; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px) {
+  .cr { grid-template-columns:1fr 1fr 1fr; }
+  .slibs { grid-template-columns:1fr; }
+  .g3, .g4 { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:640px) {
+  .cr { grid-template-columns:1fr 1fr; }
+  .g2, .g3, .g4 { grid-template-columns:1fr; }
+  .twrap { grid-template-columns:1fr; }
+  .tarr { display:none; }
+  .hcards { grid-template-columns:1fr 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onclick="go('home')">
+      <div class="lmark">م</div>
+      <div class="ltxt"><h1>منصة علم المكتبات والمعلومات</h1><p>Library & Information Science Platform</p></div>
+    </div>
+    <nav class="nav">
+      <button class="nb on" onclick="go('home')">🏠 الرئيسية</button>
+      <button class="nb" onclick="go('classif')">📚 التصنيف</button>
+      <button class="nb" onclick="go('marc')">🗂️ RDA/MARC21</button>
+      <button class="nb" onclick="go('dublin')">🌐 دبلن كور</button>
+      <button class="nb" onclick="go('search')">🔍 البحث</button>
+      <button class="nb" onclick="go('translate')">🌍 الترجمة</button>
+      <button class="nb" onclick="go('notepad')">📝 HTML</button>
+      <button class="nb" onclick="go('winisis')">🗃️ WinISIS</button>
+      <button class="nb" onclick="go('ask')">💬 اسألني</button>
+      <button onclick="showApiKeyModal()" id="api-key-btn" style="background:transparent;border:1.5px solid rgba(212,168,67,.5);border-radius:6px;color:var(--gold);padding:5px 12px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;white-space:nowrap;margin-right:4px;flex-shrink:0">🔑 API Key</button>
+    </nav>
+  </div>
+</header>
+
+<!-- API KEY MODAL -->
+<div id="api-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#1a2035;border:1px solid #2a3349;border-radius:14px;padding:28px;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+    <div style="font-family:'Amiri',serif;font-size:22px;color:#d4a843;margin-bottom:10px">🔑 إعداد مفتاح Anthropic API</div>
+    <p style="font-size:13px;color:#7a8399;line-height:1.8;margin-bottom:6px">لاستخدام ميزات الذكاء الاصطناعي (التصنيف، دبلن كور، الترجمة، اسألني) تحتاج مفتاح API من Anthropic.</p>
+    <p style="font-size:12px;margin-bottom:16px"><a href="https://console.anthropic.com/keys" target="_blank" style="color:#25c4af;text-decoration:none">← احصل على مفتاحك مجاناً من console.anthropic.com/keys</a></p>
+    <div id="api-modal-msg" style="font-size:12px;color:#f08080;margin-bottom:10px;min-height:16px"></div>
+    <input id="api-key-input" type="password" placeholder="sk-ant-api03-xxxxxxxxxxxx"
+      style="width:100%;background:#0c0f18;border:1.5px solid #2a3349;border-radius:8px;padding:11px 14px;font-family:monospace;font-size:13px;color:#e4e8f4;direction:ltr;text-align:left;margin-bottom:14px;outline:none"
+      onkeydown="if(event.key==='Enter')submitApiKey()"/>
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <button onclick="submitApiKey()" style="flex:1;background:#1a9b8a;border:none;border-radius:8px;padding:11px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer">✅ حفظ المفتاح والبدء</button>
+      <button onclick="hideApiKeyModal()" style="background:transparent;border:1.5px solid #2a3349;border-radius:8px;padding:11px 18px;color:#7a8399;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer">إلغاء</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div id="api-key-status" style="font-size:12px;color:#7a8399">لا يوجد مفتاح محفوظ</div>
+      <button onclick="clearApiKey()" style="background:transparent;border:none;color:#c94040;font-size:11px;cursor:pointer;font-family:'Cairo',sans-serif">🗑️ حذف المفتاح</button>
+    </div>
+    <p style="font-size:11px;color:#3a4560;margin-top:10px;line-height:1.6">🔒 المفتاح يُحفظ في متصفحك فقط ولا يُرسل لأي خادم.</p>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- HOME -->
+<div id="home" class="panel on">
+  <div class="hero">
+    <div class="hc">
+      <h2>منصة علم المكتبات والمعلومات</h2>
+      <p>منصة متكاملة لأخصائيي المكتبات والمعلومات — تصنيف دقيق بالذكاء الاصطناعي، فهرسة RDA/MARC21 كاملة، دبلن كور، بحث عالمي، ترجمة فورية.</p>
+      <div class="pills">
+        <span class="pill">📗 ديوي العشري DDC 23</span>
+        <span class="pill">🏛️ مكتبة الكونغرس LCC</span>
+        <span class="pill">✂️ Cutter-Sanborn</span>
+        <span class="pill">📋 MARC21 كامل</span>
+        <span class="pill">🌐 Dublin Core 15 عنصر</span>
+        <span class="pill">🤖 AI مدمج</span>
+      </div>
+    </div>
+  </div>
+  <div class="hcards">
+    <div class="hcard" onclick="go('classif')"><div class="ic">📚</div><h3>قسم التصنيف</h3><p>استخراج رقم ديوي العشري الدقيق، رقم الكونغرس كاملاً، وفتح Cataloging Calculator لكتر المؤلف.</p></div>
+    <div class="hcard" onclick="go('marc')"><div class="ic">🗂️</div><h3>RDA / MARC21</h3><p>إنشاء تسجيلات ببليوغرافية كاملة بجميع تاجات MARC21 من 010 إلى 856 وفق قواعد RDA.</p></div>
+    <div class="hcard" onclick="go('dublin')"><div class="ic">🌐</div><h3>دبلن كور + MARC</h3><p>15 عنصر دبلن كور مع استخراج البيانات من الروابط عبر الذكاء الاصطناعي.</p></div>
+    <div class="hcard" onclick="go('search')"><div class="ic">🔍</div><h3>بحث المكتبات</h3><p>بحث في الكل دفعة واحدة أو في كل موقع على حدة: OCLC، الكونغرس، قطر، الأردن.</p></div>
+    <div class="hcard" onclick="go('translate')"><div class="ic">🌍</div><h3>الترجمة الفورية</h3><p>ترجمة داخل المنصة بالذكاء الاصطناعي بعدة لغات مع مسرد مصطلحات المكتبيين.</p></div>
+    <div class="hcard" onclick="go('notepad')"><div class="ic">📝</div><h3>مفكرة HTML</h3><p>كتابة ومعاينة وتحميل صفحات HTML.</p></div>
+    <div class="hcard" onclick="go('winisis')"><div class="ic">🗃️</div><h3>WinISIS</h3><p>إنشاء قواعد بيانات WinISIS وتوليد ملفات FDT وFST وPFT.</p></div>
+    <div class="hcard" onclick="go('ask')"><div class="ic">💬</div><h3>اسأل المكتبي</h3><p>إجابات بالذكاء الاصطناعي لأسئلة الفهرسة والتصنيف وRDA وMARC21.</p></div>
+  </div>
+</div>
+
+<!-- CLASSIFICATION -->
+<div id="classif" class="panel">
+  <div class="stitle">📚 قسم التصنيف</div>
+  <div class="ssub">استخراج أرقام التصنيف الدقيقة بالذكاء الاصطناعي + فتح Cataloging Calculator لكتر المؤلف</div>
+  <div class="card">
+    <div class="ch">📖 بيانات الكتاب</div>
+    <div class="g3">
+      <div class="fg"><label>عنوان الكتاب *</label><input id="ct" placeholder="أدخل العنوان الكامل للكتاب..."/></div>
+      <div class="fg"><label>اسم المؤلف (اللقب، الاسم) *</label><input id="ca" placeholder="الحموري، محمد أحمد"/></div>
+      <div class="fg"><label>الموضوع / التخصص</label><input id="cs" placeholder="علم المكتبات، الإدارة، الطب..."/></div>
+      <div class="fg"><label>سنة النشر</label><input id="cy" placeholder="2024" maxlength="4"/></div>
+      <div class="fg"><label>لغة الكتاب</label>
+        <select id="cl">
+          <option value="ara">العربية (ara)</option>
+          <option value="eng">الإنجليزية (eng)</option>
+          <option value="fre">الفرنسية (fre)</option>
+          <option value="ger">الألمانية (ger)</option>
+        </select>
+      </div>
+      <div class="fg"><label>دار النشر</label><input id="cp" placeholder="دار المسيرة، دار الفكر..."/></div>
+    </div>
+    <div class="brow">
+      <button class="btn bt" id="classif-btn" onclick="doClassif()">🤖 استخراج التصنيف بالذكاء الاصطناعي</button>
+      <button class="btn bo" onclick="clrClassif()">🗑️ مسح</button>
+    </div>
+  </div>
+  <div id="cr-out" style="display:none">
+    <div class="cr">
+      <div class="cb hl"><div class="clbl">رقم تصنيف ديوي العشري</div><div class="cnum" id="r-dew">—</div><div class="csrc">DDC 23</div></div>
+      <div class="cb hl"><div class="clbl">رقم تصنيف مكتبة الكونغرس</div><div class="cnum" id="r-lcc">—</div><div class="csrc">LCC</div></div>
+      <div class="cb"><div class="clbl">كتر المؤلف</div><div class="cnum" id="r-cau">—</div><div class="csrc">Cutter-Sanborn</div></div>
+      <div class="cb"><div class="clbl">كتر العنوان</div><div class="cnum" id="r-cti">—</div><div class="csrc">Title Cutter</div></div>
+      <div class="cb"><div class="clbl">سنة النشر</div><div class="cnum" id="r-cyr">—</div><div class="csrc">Year</div></div>
+    </div>
+    <div class="cb" style="margin-top:10px;text-align:center;border:1px solid rgba(212,168,67,.3);background:rgba(212,168,67,.04);border-radius:9px;padding:14px;">
+      <div class="clbl">رقم الاستدعاء الكامل — Call Number</div>
+      <div class="cnum" id="r-full" style="font-size:17px;white-space:pre-line;line-height:1.6;margin-top:6px">—</div>
+    </div>
+    <div class="ai-box" id="classif-explain" style="background:rgba(26,155,138,.05);border-color:rgba(26,155,138,.25)"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="ch">🔗 تحقق مباشر من المواقع المتخصصة</div>
+      <div class="wnote">⚠️ <strong>كتر المؤلف:</strong> اضغط الزر أدناه — سيفتح Cataloging Calculator. اسم العائلة بالإنجليزية: <strong id="family-en" style="color:var(--gold)">—</strong> — أدخله واضغط LC Cutter.</div>
+      <div class="g3">
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">📗</div>
+          <div style="font-weight:700;color:var(--text);font-size:13px;margin-bottom:3px">WebDewey / OCLC</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:11px">للتحقق من رقم ديوي العشري</div>
+          <button class="btn bt bsm" style="width:100%" onclick="openDewey()">🔍 بحث في ديوي</button>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">🏛️</div>
+          <div style="font-weight:700;color:var(--text);font-size:13px;margin-bottom:3px">مكتبة الكونغرس</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:11px">للتحقق من رقم LCC</div>
+          <button class="btn bg bsm" style="width:100%" onclick="openLOC()">🔍 بحث في الكونغرس</button>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(212,168,67,.35);border-radius:9px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">✂️</div>
+          <div style="font-weight:700;color:var(--gold);font-size:13px;margin-bottom:3px">Cataloging Calculator</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:11px;direction:ltr">catalogingcalculator.com</div>
+          <button class="btn bo bsm" style="width:100%;border-color:var(--gold);color:var(--gold)" onclick="openCutter()">✂️ فتح Cataloging Calculator</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARC21 -->
+<div id="marc" class="panel">
+  <div class="stitle">🗂️ تسجيلات RDA/MARC21</div>
+  <div class="ssub">إنشاء تسجيلات ببليوغرافية كاملة — جميع تاجات MARC21</div>
+  <div class="tabs" id="mtabs">
+    <button class="tab on" onclick="mTab('mi')">أرقام التعريف</button>
+    <button class="tab" onclick="mTab('mc')">الرموز والأكواد</button>
+    <button class="tab" onclick="mTab('me')">المداخل الرئيسية</button>
+    <button class="tab" onclick="mTab('mt')">العنوان والنشر</button>
+    <button class="tab" onclick="mTab('md')">الوصف المادي</button>
+    <button class="tab" onclick="mTab('mn')">الملاحظات</button>
+    <button class="tab" onclick="mTab('ms')">رؤوس الموضوعات</button>
+    <button class="tab" onclick="mTab('ma')">المداخل الإضافية</button>
+    <button class="tab" onclick="mTab('mr')">السلاسل والرابط</button>
+  </div>
+  <div id="mi" class="msub">
+    <div class="mb"><div class="mbt"><span class="tp">010</span>رقم الضبط بمكتبة الكونغرس <span class="tp">015</span>رقم الببليوغرافيا الوطنية <span class="tp">017</span>رقم الإيداع</div>
+      <div class="g3">
+        <div class="fg"><label>010 $a رقم مكتبة الكونغرس</label><input id="f010" class="ltr" placeholder="  2024012345"/></div>
+        <div class="fg"><label>015 $a رقم الببليوغرافيا الوطنية</label><input id="f015" class="ltr" placeholder="رقم الببليوغرافيا"/></div>
+        <div class="fg"><label>017 $a رقم الإيداع / الملكية الفكرية</label><input id="f017" class="ltr" placeholder="رقم الإيداع القانوني"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">020</span>ردمك <span class="tp">022</span>ردمد <span class="tp">024</span>معرفات قياسية أخرى</div>
+      <div class="g3">
+        <div class="fg"><label>020 $a ISBN / الردمك</label><input id="f020" class="ltr" placeholder="978-9957-..."/></div>
+        <div class="fg"><label>022 $a ISSN / الردمد</label><input id="f022" class="ltr" placeholder="XXXX-XXXX"/></div>
+        <div class="fg"><label>024 $a معرف آخر (DOI، UPC)</label><input id="f024" class="ltr" placeholder="10.1000/xyz123"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">050</span>رقم الكونغرس للاستدعاء <span class="tp">082</span>ديوي العشري <span class="tp">090</span>رقم محلي-الكونغرس <span class="tp">092</span>رقم محلي-ديوي</div>
+      <div class="g4">
+        <div class="fg"><label>050 $a رقم الكونغرس</label><input id="f050" class="ltr" placeholder="Z665 .H36 2024"/></div>
+        <div class="fg"><label>082 $a رقم ديوي العشري</label><input id="f082" class="ltr" placeholder="020.9"/></div>
+        <div class="fg"><label>090 $a رقم محلي (الكونغرس)</label><input id="f090" class="ltr" placeholder="Z665"/></div>
+        <div class="fg"><label>092 $a رقم محلي (ديوي)</label><input id="f092" class="ltr" placeholder="020"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="mc" class="msub" style="display:none">
+    <div class="mb"><div class="mbt"><span class="tp">034</span>البيانات الرياضية الخرائطية <span class="tp">041</span>رمز اللغة <span class="tp">043</span>رمز المنطقة الجغرافية <span class="tp">045</span>الفترة الزمنية <span class="tp">046</span>تواريخ خاصة</div>
+      <div class="g4">
+        <div class="fg"><label>034 $a رمز الشكل الخرائطي</label><input id="f034" class="ltr" placeholder="a"/></div>
+        <div class="fg"><label>041 $a رمز اللغة السائدة</label><input id="f041a" class="ltr" placeholder="ara"/></div>
+        <div class="fg"><label>041 $b لغة الملخص</label><input id="f041b" class="ltr" placeholder="eng"/></div>
+        <div class="fg"><label>041 $h لغة العمل الأصلي</label><input id="f041h" class="ltr" placeholder="eng"/></div>
+        <div class="fg"><label>043 $a رمز المنطقة الجغرافية</label><input id="f043" class="ltr" placeholder="e-jo---"/></div>
+        <div class="fg"><label>045 $b الفترة الزمنية للمحتوى</label><input id="f045" class="ltr" placeholder="d1990"/></div>
+        <div class="fg"><label>046 $k تاريخ بداية</label><input id="f046k" class="ltr" placeholder="2000"/></div>
+        <div class="fg"><label>046 $l تاريخ نهاية</label><input id="f046l" class="ltr" placeholder="2024"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="me" class="msub" style="display:none">
+    <div class="mb"><div class="mbt"><span class="tp">100</span>المدخل الرئيسي — اسم شخصي</div>
+      <div class="g3">
+        <div class="fg"><label>100 $a الاسم (اللقب، الاسم)</label><input id="f100a" placeholder="الحموري، محمد أحمد،"/></div>
+        <div class="fg"><label>100 $d تواريخ (ولادة-وفاة)</label><input id="f100d" class="ltr" placeholder="1975-"/></div>
+        <div class="fg"><label>100 $q الاسم الكامل بين قوسين</label><input id="f100q" placeholder="(محمد أحمد سليم الحموري)"/></div>
+        <div class="fg"><label>100 $e دور المؤلف (RDA)</label><input id="f100e" placeholder="مؤلف"/></div>
+        <div class="fg"><label>100 $4 رمز الدور</label><input id="f100_4" class="ltr" placeholder="aut"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">110</span>المدخل الرئيسي — هيئة <span class="tp">111</span>مؤتمر</div>
+      <div class="g3">
+        <div class="fg"><label>110 $a اسم الهيئة</label><input id="f110a" placeholder="جامعة اليرموك."/></div>
+        <div class="fg"><label>110 $b الوحدة التابعة</label><input id="f110b" placeholder="كلية الآداب."/></div>
+        <div class="fg"><label>111 $a اسم المؤتمر</label><input id="f111a" placeholder="مؤتمر علم المكتبات العربية"/></div>
+        <div class="fg"><label>111 $d تاريخ المؤتمر</label><input id="f111d" class="ltr" placeholder="(2024 :"/></div>
+        <div class="fg"><label>111 $c مكان المؤتمر</label><input id="f111c" placeholder="عمّان)"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">130</span>المدخل الرئيسي — عنوان موحد</div>
+      <div class="g2">
+        <div class="fg"><label>130 $a العنوان الموحد</label><input id="f130a" placeholder="العنوان الموحد الرئيسي"/></div>
+        <div class="fg"><label>130 $l اللغة</label><input id="f130l" placeholder="عربي."/></div>
+      </div>
+    </div>
+  </div>
+  <div id="mt" class="msub" style="display:none">
+    <div class="mb"><div class="mbt"><span class="tp">240</span>العنوان الموحد التحليلي <span class="tp">245</span>العنوان وبيان المسؤولية *</div>
+      <div class="g3">
+        <div class="fg"><label>240 $a العنوان الأصلي (للمترجم)</label><input id="f240a" placeholder="عنوان النسخة الأصلية"/></div>
+        <div class="fg"><label>240 $l اللغة</label><input id="f240l" placeholder="عربي."/></div>
+        <div class="fg"><label>245 $a العنوان الرئيسي *</label><input id="f245a" placeholder="عنوان الكتاب الرئيسي"/></div>
+        <div class="fg"><label>245 $b العنوان الفرعي</label><input id="f245b" placeholder="العنوان الفرعي :"/></div>
+        <div class="fg"><label>245 $c بيان المسؤولية</label><input id="f245c" placeholder="تأليف: محمد أحمد الحموري"/></div>
+        <div class="fg"><label>245 $n رقم الجزء / القسم</label><input id="f245n" placeholder="الجزء الأول"/></div>
+        <div class="fg"><label>245 $p اسم الجزء / القسم</label><input id="f245p" placeholder="المقدمة والأسس النظرية"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">246</span>أشكال أخرى للعنوان <span class="tp">250</span>بيان الطبعة <span class="tp">255</span>البيانات الرياضية للخرائط</div>
+      <div class="g3">
+        <div class="fg"><label>246 $i نوع الشكل البديل</label><input id="f246i" placeholder="العنوان بالإنجليزية :"/></div>
+        <div class="fg"><label>246 $a الشكل البديل للعنوان</label><input id="f246a" placeholder="Library Science Platform"/></div>
+        <div class="fg"><label>250 $a بيان الطبعة</label><input id="f250a" placeholder="الطبعة الأولى."/></div>
+        <div class="fg"><label>250 $b مسؤولية الطبعة</label><input id="f250b" placeholder="أعدّها للطبع..."/></div>
+        <div class="fg"><label>255 $a مقياس الرسم</label><input id="f255" class="ltr" placeholder="Scale 1:50,000"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">264</span>بيانات الإنتاج والنشر والبث والصناعة وحق النشر (RDA)</div>
+      <div class="g4">
+        <div class="fg"><label>264 ind2=1 $a مكان النشر</label><input id="f264a" placeholder="عمّان :"/></div>
+        <div class="fg"><label>264 $b الناشر</label><input id="f264b" placeholder="دار المسيرة للنشر،"/></div>
+        <div class="fg"><label>264 $c تاريخ النشر</label><input id="f264c" placeholder="2024."/></div>
+        <div class="fg"><label>264 ind2=4 $c حق النشر ©</label><input id="f264c4" class="ltr" placeholder="©2024"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">490</span>بيانات السلسلة غير المرتبة</div>
+      <div class="g3">
+        <div class="fg"><label>490 $a عنوان السلسلة</label><input id="f490a" placeholder="سلسلة في علم المكتبات والمعلومات"/></div>
+        <div class="fg"><label>490 $v رقم المجلد في السلسلة</label><input id="f490v" placeholder="المجلد الثالث"/></div>
+        <div class="fg"><label>490 $x ردمد السلسلة</label><input id="f490x" class="ltr" placeholder="XXXX-XXXX"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="md" class="msub" style="display:none">
+    <div class="mb"><div class="mbt"><span class="tp">300</span>الوصف المادي <span class="tp">340</span>الوسط المادي</div>
+      <div class="g4">
+        <div class="fg"><label>300 $a الحجم / الصفحات</label><input id="f300a" placeholder="320 صفحة :"/></div>
+        <div class="fg"><label>300 $b مواد مصورة</label><input id="f300b" placeholder="صور، خرائط ;"/></div>
+        <div class="fg"><label>300 $c الأبعاد</label><input id="f300c" placeholder="24 سم"/></div>
+        <div class="fg"><label>300 $e مواد مصاحبة</label><input id="f300e" placeholder="+ قرص مدمج"/></div>
+        <div class="fg"><label>340 $a الوسط المادي</label><input id="f340a" placeholder="ورق أبيض"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">336</span>طبيعة المحتوى (RDA) <span class="tp">337</span>نوع الوسيط (RDA) <span class="tp">338</span>نوع الحامل (RDA)</div>
+      <div class="g3">
+        <div class="fg"><label>336 $a طبيعة المحتوى</label>
+          <select id="f336a"><option value="text">نص — text</option><option value="still image">صورة ثابتة — still image</option><option value="cartographic image">خريطة — cartographic image</option><option value="spoken word">كلام — spoken word</option><option value="moving image">صورة متحركة — moving image</option><option value="dataset">بيانات — dataset</option></select>
+        </div>
+        <div class="fg"><label>336 $b رمز المحتوى</label><input id="f336b" class="ltr" placeholder="txt"/></div>
+        <div class="fg"><label>337 $a نوع الوسيط</label>
+          <select id="f337a"><option value="unmediated">غير وسيطي — unmediated</option><option value="computer">حاسوبي — computer</option><option value="audio">صوتي — audio</option><option value="projected">مسقط — projected</option><option value="video">فيديو — video</option><option value="microform">ميكروفورم — microform</option></select>
+        </div>
+        <div class="fg"><label>337 $b رمز الوسيط</label><input id="f337b" class="ltr" placeholder="n"/></div>
+        <div class="fg"><label>338 $a نوع الحامل</label>
+          <select id="f338a"><option value="volume">مجلد — volume</option><option value="online resource">مصدر إلكتروني — online resource</option><option value="computer disc">قرص حاسوبي — computer disc</option><option value="audio disc">قرص صوتي — audio disc</option><option value="microfiche">ميكروفيش — microfiche</option></select>
+        </div>
+        <div class="fg"><label>338 $b رمز الحامل</label><input id="f338b" class="ltr" placeholder="nc"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="mn" class="msub" style="display:none">
+    <div class="g2">
+      <div class="mb"><div class="mbt"><span class="tp">500</span>ملاحظة عامة</div><textarea id="f500" style="min-height:65px" placeholder="ملاحظات عامة..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">501</span>ملاحظة "مع"</div><textarea id="f501" style="min-height:65px" placeholder="مع: عنوان الكتاب المرفق..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">502</span>ملاحظة الرسائل الجامعية</div><textarea id="f502" style="min-height:65px" placeholder="رسالة دكتوراه — جامعة اليرموك، 2024..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">504</span>ملاحظة ببليوغرافية</div><textarea id="f504" style="min-height:65px" placeholder="يتضمن إشارات ببليوغرافية..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">505</span>ملاحظة محتوى</div><textarea id="f505" style="min-height:65px" placeholder="1. الفصل الأول — 2. الفصل الثاني..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">506</span>قيود الوصول</div><textarea id="f506" style="min-height:65px" placeholder="متاح للمشتركين فقط..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">507</span>مقياس الرسم</div><input id="f507" class="ltr" placeholder="Scale 1:50,000"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">510</span>الاستشهاد / المرجع</div><input id="f510" placeholder="اسم المرجع، التاريخ، الصفحة"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">511</span>المشارك / المؤدي</div><input id="f511" placeholder="الراوي: محمد علي"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">515</span>خصوصية الترقيم</div><input id="f515" placeholder="ترقيم غير منتظم..."/></div>
+      <div class="mb"><div class="mbt"><span class="tp">516</span>نوع ملف الكمبيوتر</div><input id="f516" placeholder="ملف نصي رقمي"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">520</span>الملخص / المستخلص</div><textarea id="f520" style="min-height:65px" placeholder="ملخص موضوع الكتاب..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">521</span>ملاحظة الجمهور</div><input id="f521" placeholder="طلاب الدراسات العليا"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">522</span>التغطية الجغرافية</div><input id="f522" placeholder="يغطي المنطقة العربية"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">525</span>المواد المصاحبة</div><input id="f525" placeholder="يرفق بالكتاب..."/></div>
+      <div class="mb"><div class="mbt"><span class="tp">530</span>الأشكال الأخرى المتوفرة</div><input id="f530" placeholder="متاح أيضاً بصيغة PDF"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">533</span>إعادة الإنتاج</div><textarea id="f533" style="min-height:65px" placeholder="نسخة مصورة رقمية..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">534</span>الإصدار الأصلي</div><textarea id="f534" style="min-height:65px" placeholder="$p النسخة الأصلية: $t ... $c ..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">535</span>موقع النسخ الأصلية</div><input id="f535" placeholder="مكتبة الكونغرس، واشنطن"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">540</span>شروط الاستخدام</div><textarea id="f540" style="min-height:65px" placeholder="حقوق النشر محفوظة..."></textarea></div>
+      <div class="mb"><div class="mbt"><span class="tp">542</span>حقوق التأليف</div><input id="f542" placeholder="©2024 دار المسيرة"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">546</span>ملاحظة اللغة</div><input id="f546" placeholder="نص باللغة العربية، ملخص بالإنجليزية"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">586</span>ملاحظة جائزة</div><input id="f586" placeholder="جائزة الكتاب الأكاديمي العربي 2024"/></div>
+      <div class="mb"><div class="mbt"><span class="tp">758</span>معرف مصدر مرتبط</div><input id="f758" class="ltr" placeholder="$i has equivalent: $u https://..."/></div>
+    </div>
+  </div>
+  <div id="ms" class="msub" style="display:none">
+    <div class="g2">
+      <div class="mb"><div class="mbt"><span class="tp">600</span>رأس الموضوع — شخص</div>
+        <div class="fg"><label>600 $a الاسم الشخصي</label><input id="f600a" placeholder="الحموري، محمد،"/></div>
+        <div class="fg" style="margin-top:7px"><label>600 $x تفريع موضوعي</label><input id="f600x"/></div>
+        <div class="fg" style="margin-top:7px"><label>600 $v شكل</label><input id="f600v" placeholder="مؤلفات مختارة"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">610</span>رأس الموضوع — هيئة</div>
+        <div class="fg"><label>610 $a اسم الهيئة</label><input id="f610a" placeholder="جامعة اليرموك."/></div>
+        <div class="fg" style="margin-top:7px"><label>610 $b الوحدة الفرعية</label><input id="f610b" placeholder="كلية الآداب."/></div>
+        <div class="fg" style="margin-top:7px"><label>610 $x تفريع موضوعي</label><input id="f610x"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">611</span>رأس الموضوع — مؤتمر</div>
+        <div class="fg"><label>611 $a اسم المؤتمر</label><input id="f611a"/></div>
+        <div class="fg" style="margin-top:7px"><label>611 $d التاريخ</label><input id="f611d" class="ltr"/></div>
+        <div class="fg" style="margin-top:7px"><label>611 $c المكان</label><input id="f611c"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">622</span>رأس الموضوع — منطقة جغرافية بتسلسل هرمي</div>
+        <div class="fg"><label>622 $a المنطقة الجغرافية الهرمية</label><input id="f622" placeholder="الأردن — عمّان — وسط المدينة"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">650</span>رأس الموضوع — مصطلح موضوعي</div>
+        <div class="fg"><label>650 $a المصطلح الموضوعي</label><input id="f650a" placeholder="المكتبات الجامعية"/></div>
+        <div class="fg" style="margin-top:7px"><label>650 $x تفريع موضوعي</label><input id="f650x" placeholder="الإدارة والتنظيم"/></div>
+        <div class="fg" style="margin-top:7px"><label>650 $y تفريع زمني</label><input id="f650y" placeholder="القرن الحادي والعشرون"/></div>
+        <div class="fg" style="margin-top:7px"><label>650 $z تفريع جغرافي</label><input id="f650z" placeholder="الأردن"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">651</span>رأس الموضوع — منطقة جغرافية</div>
+        <div class="fg"><label>651 $a المنطقة الجغرافية</label><input id="f651a" placeholder="الأردن"/></div>
+        <div class="fg" style="margin-top:7px"><label>651 $x تفريع موضوعي</label><input id="f651x" placeholder="السياسة الثقافية"/></div>
+        <div class="fg" style="margin-top:7px"><label>651 $y تفريع زمني</label><input id="f651y" placeholder="2000-"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="ma" class="msub" style="display:none">
+    <div class="g2">
+      <div class="mb"><div class="mbt"><span class="tp">700</span>مدخل إضافي — شخص</div>
+        <div class="fg"><label>700 $a الاسم (اللقب، الاسم)</label><input id="f700a" placeholder="السعيد، خالد علي،"/></div>
+        <div class="fg" style="margin-top:7px"><label>700 $e الدور</label><input id="f700e" placeholder="محرر | مترجم | مراجع"/></div>
+        <div class="fg" style="margin-top:7px"><label>700 $4 رمز الدور</label><input id="f700_4" class="ltr" placeholder="edt"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">710</span>مدخل إضافي — هيئة</div>
+        <div class="fg"><label>710 $a اسم الهيئة</label><input id="f710a" placeholder="دار المسيرة للنشر."/></div>
+        <div class="fg" style="margin-top:7px"><label>710 $e الدور</label><input id="f710e" placeholder="ناشر"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">711</span>مدخل إضافي — مؤتمر</div>
+        <div class="fg"><label>711 $a اسم المؤتمر</label><input id="f711a"/></div>
+        <div class="fg" style="margin-top:7px"><label>711 $d التاريخ</label><input id="f711d" class="ltr"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">720</span>مدخل في حالة الشك باسم المؤلف</div>
+        <div class="fg"><label>720 $a الاسم</label><input id="f720a" placeholder="اسم غير محدد الهوية"/></div>
+        <div class="fg" style="margin-top:7px"><label>720 $e الدور</label><input id="f720e" placeholder="مساهم"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">730</span>مدخل إضافي — عنوان موحد</div>
+        <div class="fg"><label>730 $a العنوان الموحد</label><input id="f730a"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">740</span>مدخل إضافي — عنوان تحليلي</div>
+        <div class="fg"><label>740 $a العنوان التحليلي</label><input id="f740a"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">773</span>مدخل مصدر حاوٍ <span class="tp">786</span>مدخل مصدر البيانات</div>
+        <div class="fg"><label>773 $t عنوان المصدر الحاوي</label><input id="f773t" placeholder="عنوان المجلة أو الكتاب الحاوي"/></div>
+        <div class="fg" style="margin-top:7px"><label>773 $g موقع في المصدر</label><input id="f773g" class="ltr" placeholder="v.5, no.2 (2024), p. 45-67"/></div>
+        <div class="fg" style="margin-top:7px"><label>786 $t عنوان مصدر البيانات</label><input id="f786t"/></div>
+      </div>
+    </div>
+  </div>
+  <div id="mr" class="msub" style="display:none">
+    <div class="g2">
+      <div class="mb"><div class="mbt"><span class="tp">800</span>بيانات السلسلة — شخص</div>
+        <div class="fg"><label>800 $a المشرف / المحرر</label><input id="f800a"/></div>
+        <div class="fg" style="margin-top:7px"><label>800 $t عنوان السلسلة</label><input id="f800t" placeholder="سلسلة في علم المكتبات"/></div>
+        <div class="fg" style="margin-top:7px"><label>800 $v رقم الجزء</label><input id="f800v" placeholder="الجزء 3"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">810</span>بيانات السلسلة — هيئة</div>
+        <div class="fg"><label>810 $a الهيئة</label><input id="f810a"/></div>
+        <div class="fg" style="margin-top:7px"><label>810 $t عنوان السلسلة</label><input id="f810t"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">811</span>بيانات السلسلة — مؤتمر</div>
+        <div class="fg"><label>811 $a المؤتمر</label><input id="f811a"/></div>
+        <div class="fg" style="margin-top:7px"><label>811 $t عنوان السلسلة</label><input id="f811t"/></div>
+      </div>
+      <div class="mb"><div class="mbt"><span class="tp">830</span>بيانات السلسلة — عنوان موحد</div>
+        <div class="fg"><label>830 $a العنوان الموحد للسلسلة</label><input id="f830a"/></div>
+        <div class="fg" style="margin-top:7px"><label>830 $v رقم الجزء</label><input id="f830v" placeholder="المجلد 5"/></div>
+      </div>
+    </div>
+    <div class="mb"><div class="mbt"><span class="tp">856</span>الموقع الإلكتروني والوصول</div>
+      <div class="g3">
+        <div class="fg"><label>856 $u الرابط الإلكتروني</label><input id="f856u" class="ltr" placeholder="https://..."/></div>
+        <div class="fg"><label>856 $z ملاحظة عرض عام</label><input id="f856z" placeholder="متاح للتنزيل المجاني"/></div>
+        <div class="fg"><label>856 $q نوع ملف الرابط</label><input id="f856q" class="ltr" placeholder="application/pdf"/></div>
+      </div>
+    </div>
+  </div>
+  <div class="brow">
+    <button class="btn bt" onclick="genMarc()">📋 توليد التسجيلة MARC21</button>
+    <button class="btn bg" onclick="cpTxt('marc-res')">📋 نسخ</button>
+    <button class="btn bo" onclick="clrMarc()">🗑️ مسح الكل</button>
+  </div>
+  <div id="marc-res" class="rbox">
+    <div class="rh">═══ MARC21 Bibliographic Record — RDA ═══</div>
+    <div id="marc-body"></div>
+  </div>
+</div>
+
+<!-- DUBLIN CORE -->
+<div id="dublin" class="panel">
+  <div class="stitle">🌐 دبلن كور + MARC21</div>
+  <div class="ssub">إدارة محتويات الإنترنت بعناصر دبلن كور وفق صيغة MARC21</div>
+  <div class="card">
+    <div class="ch">🔗 استخراج بيانات من رابط الموقع بالذكاء الاصطناعي</div>
+    <div class="inote">💡 أدخل الرابط واضغط "استخراج" — سيستخدم الذكاء الاصطناعي لملء جميع العناصر الـ 15 تلقائياً</div>
+    <div style="display:flex;gap:10px;align-items:flex-end">
+      <div class="fg" style="flex:1"><label>رابط المصدر / الموقع الإلكتروني</label>
+        <input id="dc-url" type="url" class="ltr" placeholder="https://example.com/article..."/>
+      </div>
+      <button class="btn bt" id="dcfbtn" onclick="fetchDC()">🤖 استخراج البيانات</button>
+    </div>
+    <div id="dc-st" style="margin-top:9px;font-size:12px;display:none;padding:8px 12px;border-radius:6px;"></div>
+  </div>
+  <div class="card">
+    <div class="ch">📋 عناصر دبلن كور — Dublin Core Elements</div>
+    <div id="dc-list"></div>
+    <div class="brow">
+      <button class="btn bt" onclick="genDC()">📋 توليد تسجيلة دبلن كور / MARC21</button>
+      <button class="btn bg" onclick="cpTxt('dc-res')">📋 نسخ</button>
+      <button class="btn bo" onclick="clrDC()">🗑️ مسح</button>
+    </div>
+  </div>
+  <div id="dc-res" class="rbox">
+    <div class="rh">═══ Dublin Core / MARC21 Bibliographic Record ═══</div>
+    <div id="dc-body"></div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="panel">
+  <div class="stitle">🔍 البحث في فهارس المكتبات</div>
+  <div class="ssub">أدخل بيانات البحث ثم ابحث في الكل دفعة واحدة أو في كل موقع على حدة</div>
+  <div class="card">
+    <div class="ch">📖 بيانات البحث</div>
+    <div class="g3">
+      <div class="fg"><label>عنوان الكتاب</label><input id="sq" placeholder="أدخل العنوان للبحث..."/></div>
+      <div class="fg"><label>اسم المؤلف</label><input id="sau" placeholder="اسم المؤلف..."/></div>
+      <div class="fg"><label>ISBN / الردمك</label><input id="sisbn" class="ltr" placeholder="978-..."/></div>
+    </div>
+    <div class="brow">
+      <button class="btn bg" style="font-size:14px;padding:11px 28px" onclick="sAll()">🔍 بحث في الكل دفعةً واحدة</button>
+    </div>
+  </div>
+  <div class="slibs">
+    <div class="slib">
+      <div class="sicon">🌍</div><div class="sname">OCLC WorldCat</div>
+      <div class="surl">worldcat.org</div>
+      <div class="sdesc">أكبر فهرس مكتبي موحد في العالم — ملايين السجلات من آلاف المكتبات العالمية والعربية</div>
+      <button class="btn bt" style="width:100%" onclick="sLib('oclc')">🔍 بحث في OCLC WorldCat</button>
+    </div>
+    <div class="slib">
+      <div class="sicon">🏛️</div><div class="sname">مكتبة الكونغرس</div>
+      <div class="surl">catalog.loc.gov</div>
+      <div class="sdesc">الفهرس الرسمي لمكتبة الكونغرس الأمريكية — المرجع العالمي للتصنيف وضبط الاستناد</div>
+      <button class="btn bg" style="width:100%" onclick="sLib('loc')">🔍 بحث في مكتبة الكونغرس</button>
+    </div>
+    <div class="slib">
+      <div class="sicon">🇶🇦</div><div class="sname">مكتبة قطر الوطنية</div>
+      <div class="surl">qnl.qa</div>
+      <div class="sdesc">الفهرس الرسمي لمكتبة قطر الوطنية — مجموعات ضخمة في التراث العربي والإسلامي</div>
+      <button class="btn bo" style="width:100%;border-color:var(--teal);color:var(--teal2)" onclick="sLib('qatar')">🔍 بحث في مكتبة قطر</button>
+    </div>
+    <div class="slib">
+      <div class="sicon">🇯🇴</div><div class="sname">المكتبة الوطنية الأردنية</div>
+      <div class="surl">nll.gov.jo</div>
+      <div class="sdesc">الفهرس الرسمي للمكتبة الوطنية الأردنية — الببليوغرافيا الوطنية والإيداع القانوني</div>
+      <button class="btn bo" style="width:100%;border-color:var(--gold);color:var(--gold)" onclick="sLib('jordan')">🔍 بحث في المكتبة الأردنية</button>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;border-color:rgba(212,168,67,.3)">
+    <div style="font-size:36px;margin-bottom:10px">✂️</div>
+    <div style="font-size:16px;font-weight:700;color:var(--gold);margin-bottom:4px">Cataloging Calculator</div>
+    <div style="font-size:11px;color:var(--teal2);margin-bottom:12px;direction:ltr">catalogingcalculator.com</div>
+    <div style="font-size:13px;color:var(--muted);max-width:500px;margin:0 auto 14px;line-height:1.7">الأداة الأكثر دقةً لاحتساب أرقام كتر المؤلف (Cutter-Sanborn) — أدخل اسم العائلة بالإنجليزية بدون "Al-" ثم اضغط LC Cutter</div>
+    <button class="btn bg" style="min-width:240px" onclick="window.open('https://catalogingcalculator.com/','_blank')">✂️ فتح Cataloging Calculator</button>
+  </div>
+</div>
+
+<!-- TRANSLATE -->
+<div id="translate" class="panel">
+  <div class="stitle">🌍 الترجمة المتخصصة</div>
+  <div class="ssub">ترجمة فورية بالذكاء الاصطناعي داخل المنصة — مصطلحات المكتبات بعدة لغات</div>
+  <div class="card">
+    <div class="ch">🌐 الترجمة الفورية بالذكاء الاصطناعي</div>
+    <div style="display:flex;gap:11px;margin-bottom:13px;align-items:center;flex-wrap:wrap">
+      <div class="fg" style="flex:1;min-width:110px"><label>من</label>
+        <select id="tfr" onchange="renderG()">
+          <option value="ar">العربية</option><option value="en">الإنجليزية</option>
+          <option value="fr">الفرنسية</option><option value="de">الألمانية</option>
+          <option value="es">الإسبانية</option><option value="tr">التركية</option>
+        </select>
+      </div>
+      <button class="btn bo bsm" onclick="swapT()" style="margin-top:18px;font-size:16px;padding:7px 12px">⇄</button>
+      <div class="fg" style="flex:1;min-width:110px"><label>إلى</label>
+        <select id="tto" onchange="renderG()">
+          <option value="en">الإنجليزية</option><option value="ar">العربية</option>
+          <option value="fr">الفرنسية</option><option value="de">الألمانية</option>
+          <option value="es">الإسبانية</option><option value="tr">التركية</option>
+        </select>
+      </div>
+    </div>
+    <div class="twrap">
+      <div class="fg"><label>النص الأصلي</label><textarea id="t-in" placeholder="اكتب النص أو المصطلح المكتبي هنا..." style="min-height:170px"></textarea></div>
+      <div class="tarr" onclick="swapT()">⇄</div>
+      <div class="fg"><label>الترجمة</label><textarea id="t-out" placeholder="ستظهر الترجمة هنا..." style="min-height:170px;background:rgba(26,155,138,.04);border-color:rgba(26,155,138,.25)" readonly></textarea></div>
+    </div>
+    <div class="brow">
+      <button class="btn bt" id="trans-btn" onclick="doTranslate()">🌍 ترجمة بالذكاء الاصطناعي</button>
+      <button class="btn bo" onclick="document.getElementById('t-in').value='';document.getElementById('t-out').value=''">🗑️ مسح</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch">📖 مسرد مصطلحات المكتبات والمعلومات</div>
+    <div style="margin-bottom:11px"><input id="gs" type="text" placeholder="ابحث في المسرد..." oninput="filterG()" style="max-width:280px"/></div>
+    <div class="gg" id="gg"></div>
+  </div>
+</div>
+
+<!-- NOTEPAD -->
+<div id="notepad" class="panel">
+  <div class="stitle">📝 مفكرة HTML</div>
+  <div class="ssub">كتابة ومعاينة وتحميل صفحات ويب بلغة HTML</div>
+  <div class="card">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+      <span style="font-size:11px;color:var(--muted);align-self:center">إدراج:</span>
+      <button class="etb" onclick="ins('&lt;h1&gt;&lt;/h1&gt;')">H1</button>
+      <button class="etb" onclick="ins('&lt;h2&gt;&lt;/h2&gt;')">H2</button>
+      <button class="etb" onclick="ins('&lt;p&gt;&lt;/p&gt;')">P</button>
+      <button class="etb" onclick="ins('&lt;a href=&quot;&quot;&gt;&lt;/a&gt;')">A</button>
+      <button class="etb" onclick="ins('&lt;ul&gt;\n  &lt;li&gt;&lt;/li&gt;\n&lt;/ul&gt;')">UL</button>
+      <button class="etb" onclick="ins('&lt;ol&gt;\n  &lt;li&gt;&lt;/li&gt;\n&lt;/ol&gt;')">OL</button>
+      <button class="etb" onclick="ins('&lt;table border=&quot;1&quot;&gt;\n  &lt;tr&gt;&lt;th&gt;رأس&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;بيانات&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;')">TABLE</button>
+      <button class="etb" onclick="ins('&lt;strong&gt;&lt;/strong&gt;')">B</button>
+      <button class="etb" onclick="ins('&lt;em&gt;&lt;/em&gt;')">I</button>
+      <button class="etb" onclick="ins('&lt;div style=&quot;&quot;&gt;&lt;/div&gt;')">DIV</button>
+      <button class="etb" onclick="ins('&lt;img src=&quot;&quot; alt=&quot;&quot;/&gt;')">IMG</button>
+      <button class="etb" onclick="ins('&lt;hr/&gt;')">HR</button>
+      <div style="flex:1"></div>
+      <button class="btn bt bsm" onclick="prvHTML()">👁️ معاينة</button>
+      <button class="btn bg bsm" onclick="dlHTML()">⬇️ تحميل</button>
+      <button class="btn bo bsm" onclick="if(confirm('مسح؟'))document.getElementById('npe').value=''">🗑️</button>
+    </div>
+    <textarea class="npad" id="npe" spellcheck="false"></textarea>
+  </div>
+  <div id="np-prv" style="display:none" class="card">
+    <div class="ch">👁️ المعاينة</div>
+    <iframe id="np-fr" style="width:100%;height:480px;border:1px solid var(--border);border-radius:7px;background:#fff"></iframe>
+  </div>
+</div>
+
+<!-- WINISIS -->
+<div id="winisis" class="panel">
+  <div class="stitle">🗃️ قواعد بيانات WinISIS</div>
+  <div class="ssub">إنشاء وتعريف قواعد بيانات WinISIS — توليد ملفات FDT وFST وPFT</div>
+  <div class="card">
+    <div class="ch">🆕 معلومات قاعدة البيانات</div>
+    <div class="g2">
+      <div class="fg"><label>اسم قاعدة البيانات (بالإنجليزية)</label><input id="dbn" class="ltr" placeholder="LIBRARY"/></div>
+      <div class="fg"><label>وصف قاعدة البيانات</label><input id="dbd" placeholder="فهرس المكتبة الرئيسي"/></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch">📋 جدول تعريف الحقول — Field Definition Table (FDT)</div>
+    <div class="fdth"><span>رقم الحقل</span><span>اسم الحقل</span><span>نوع الحقل</span><span>متكرر؟</span><span></span></div>
+    <div id="fdt"></div>
+    <button class="btn bo bsm" style="margin-top:9px" onclick="addFdt()">+ إضافة حقل</button>
+  </div>
+  <div class="brow">
+    <button class="btn bt" onclick="genWin()">⚙️ توليد ملفات WinISIS</button>
+    <button class="btn bg" onclick="cpTxt('win-res')">📋 نسخ</button>
+  </div>
+  <div id="win-res" class="rbox">
+    <div class="rh">═══ WinISIS Database Definition Files ═══</div>
+    <div id="win-body"></div>
+  </div>
+</div>
+
+<!-- ASK -->
+<div id="ask" class="panel">
+  <div class="stitle">💬 اسأل المكتبي</div>
+  <div class="ssub">إجابات بالذكاء الاصطناعي لأسئلة علم المكتبات والمعلومات</div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="chat">
+      <div class="cmsg" id="cmsg">
+        <div class="msg ma">مرحباً! أنا مساعدك بالذكاء الاصطناعي المتخصص في علم المكتبات. يمكنني الإجابة على أسئلتك في: تصنيف ديوي ومكتبة الكونغرس، قواعد RDA، تاجات MARC21، عناصر دبلن كور، إدارة المكتبات، WinISIS، وغيرها.</div>
+      </div>
+      <div class="cin">
+        <input id="qi" type="text" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendQ()"/>
+        <button class="btn bt" onclick="sendQ()">إرسال ↩</button>
+      </div>
+    </div>
+  </div>
+  <div class="qbs">
+    <button class="qb" onclick="askQ('ما الفرق بين تصنيف ديوي ومكتبة الكونغرس؟')">ديوي vs الكونغرس</button>
+    <button class="qb" onclick="askQ('كيف أحدد رقم كتر المؤلف؟')">رقم كتر المؤلف</button>
+    <button class="qb" onclick="askQ('ما هي قواعد RDA وكيف تختلف عن AACR2؟')">RDA vs AACR2</button>
+    <button class="qb" onclick="askQ('اشرح الحقل 245 في MARC21 بالتفصيل')">شرح حقل 245</button>
+    <button class="qb" onclick="askQ('ما هي عناصر دبلن كور الخمسة عشر؟')">عناصر دبلن كور</button>
+    <button class="qb" onclick="askQ('ما هو WinISIS وما ملفاته الأساسية؟')">برنامج WinISIS</button>
+    <button class="qb" onclick="askQ('ما هو نموذج FRBR في علم المكتبات؟')">نموذج FRBR</button>
+    <button class="qb" onclick="askQ('اشرح الحقول 336 و337 و338 في MARC21 RDA')">336 / 337 / 338</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+<script>
+/* ══════════════════════════════════════
+   منصة علم المكتبات والمعلومات
+   script.js
+══════════════════════════════════════ */
+
+// ══ CLAUDE AI API ══
+function getApiKey() {
+  return localStorage.getItem('anthropic_api_key') || '';
+}
+
+function saveApiKey(key) {
+  localStorage.setItem('anthropic_api_key', key.trim());
+}
+
+async function callClaude(prompt, sys) {
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    showApiKeyModal();
+    throw new Error('API key missing');
+  }
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true"
+    },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      system: sys || "أنت خبير في علم المكتبات والمعلومات. أجب بدقة واختصار.",
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      localStorage.removeItem('anthropic_api_key');
+      showApiKeyModal('❌ المفتاح غير صحيح. أدخله مجدداً.');
+      throw new Error('Invalid API key');
+    }
+    throw new Error(err.error?.message || `HTTP ${res.status}`);
+  }
+  const d = await res.json();
+  return d.content?.[0]?.text || "";
+}
+
+function showApiKeyModal(msg) {
+  document.getElementById('api-modal').style.display = 'flex';
+  if (msg) document.getElementById('api-modal-msg').textContent = msg;
+}
+
+function hideApiKeyModal() {
+  document.getElementById('api-modal').style.display = 'none';
+}
+
+function submitApiKey() {
+  const key = document.getElementById('api-key-input').value.trim();
+  if (!key.startsWith('sk-ant-')) {
+    document.getElementById('api-modal-msg').textContent = '❌ المفتاح يجب أن يبدأ بـ sk-ant-';
+    return;
+  }
+  saveApiKey(key);
+  document.getElementById('api-key-input').value = '';
+  hideApiKeyModal();
+  document.getElementById('api-key-status').textContent = '🔑 مفتاح API محفوظ ✅';
+  document.getElementById('api-key-status').style.color = 'var(--teal2)';
+}
+
+function clearApiKey() {
+  localStorage.removeItem('anthropic_api_key');
+  document.getElementById('api-key-status').textContent = 'لا يوجد مفتاح API';
+  document.getElementById('api-key-status').style.color = 'var(--muted)';
+}
+
+// ══ NAVIGATION ══
+function go(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll(`.nb[onclick="go('${id}')"]`).forEach(b => b.classList.add('on'));
+  if (id === 'translate') renderG();
+  if (id === 'dublin') buildDC();
+  if (id === 'winisis') initFdt();
+  if (id === 'notepad') initNP();
+}
+
+// ══ CLASSIFICATION ══
+function arabicToEnglish(name) {
+  const map = {
+    'أ':'A','ا':'A','آ':'A','إ':'I','ب':'B','ت':'T','ث':'Th','ج':'J','ح':'H','خ':'Kh',
+    'د':'D','ذ':'Dh','ر':'R','ز':'Z','س':'S','ش':'Sh','ص':'S','ض':'D','ط':'T','ظ':'Z',
+    'ع':'A','غ':'Gh','ف':'F','ق':'Q','ك':'K','ل':'L','م':'M','ن':'N','ه':'H','و':'W',
+    'ي':'Y','ى':'A','ة':'h','ئ':'Y','ء':'','ؤ':'W'
+  };
+  let result = '';
+  const clean = name.replace(/^(ال|الـ)/,'').trim();
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    result += map[ch] !== undefined ? map[ch] : (/[a-zA-Z0-9\s\-]/.test(ch) ? ch : '');
+  }
+  return result.replace(/\s+/g,' ').trim() || name;
+}
+
+async function doClassif() {
+  const t = v('ct'), a = v('ca'), s = v('cs'), y = v('cy');
+  if (!t && !a) { alert('الرجاء إدخال عنوان أو مؤلف'); return; }
+  const btn = document.getElementById('classif-btn');
+  btn.innerHTML = '<span class="spin"></span> جاري الاستخراج...';
+  btn.disabled = true;
+
+  try {
+    const lastName = a ? a.split(/[،,]/)[0].trim() : '';
+    const familyEn = arabicToEnglish(lastName).replace(/^Al[-\s]/i,'').trim();
+    const titleClean = t.replace(/^(ال|الـ|كتاب |مقدمة في |مدخل إلى |دراسات في |أسس |مبادئ )/,'').trim();
+    const titleFirstChar = titleClean.charAt(0).toUpperCase() || 'A';
+
+    const prompt = `You are a library cataloging expert. Return ONLY a JSON object, no other text.
+
+Book info:
+- Title: ${t || 'unknown'}
+- Author family name in English: ${familyEn || 'unknown'}
+- Subject: ${s || 'unknown'}
+
+Return this exact JSON with real values:
+{"ddc":"025.431","lcc":"Z693.5.M37","cutter_author":"M384","explanation":"brief reason in Arabic"}
+
+Rules:
+- ddc: full Dewey number with decimals (e.g. 025.431 not just 020)
+- lcc: full LC class with letters AND numbers (e.g. Z693.5.M37 not just Z)
+- cutter_author: Cutter-Sanborn number for "${familyEn}" — format is ONE capital letter followed by 2-3 digits (e.g. H36, M384, A127, S68)
+- explanation: one sentence in Arabic`;
+
+    const sys = `You are a cataloging expert specializing in DDC 23, Library of Congress Classification, and Cutter-Sanborn tables. Always return valid JSON only with no markdown, no explanation outside JSON. The cutter_author field must be a real Cutter-Sanborn number like H36, M384, A127, S68 — one capital letter followed by 2-3 digits.`;
+
+    const res = await callClaude(prompt, sys);
+    const clean = res.replace(/```json|```/g,'').trim();
+    let data;
+    try {
+      data = JSON.parse(clean);
+    } catch(pe) {
+      data = {
+        ddc: (clean.match(/"ddc"\s*:\s*"([^"]+)"/) || [])[1] || '020.9',
+        lcc: (clean.match(/"lcc"\s*:\s*"([^"]+)"/) || [])[1] || 'Z693.5',
+        cutter_author: (clean.match(/"cutter_author"\s*:\s*"([^"]+)"/) || [])[1] || familyEn.charAt(0).toUpperCase()+'36',
+        explanation: (clean.match(/"explanation"\s*:\s*"([^"]+)"/) || [])[1] || ''
+      };
+    }
+
+    const dew = String(data.ddc || '020.9').trim();
+    const lcc = String(data.lcc || 'Z693.5').trim();
+    const cau = String(data.cutter_author || familyEn.charAt(0).toUpperCase()+'36').trim().toUpperCase();
+    const cti = titleFirstChar;
+
+    window._familyEn = familyEn;
+    window._ct = t; window._ca = a;
+
+    set('r-dew', dew);
+    set('r-lcc', lcc);
+    set('r-cau', cau);
+    set('r-cti', cti);
+    set('r-cyr', y || '—');
+    document.getElementById('family-en').textContent = familyEn || '—';
+    set('r-full', `${dew}\n${cau}${cti}${y ? y.slice(-2) : ''}`);
+
+    const ex = document.getElementById('classif-explain');
+    ex.innerHTML = `<strong style="color:var(--teal2)">📌 تفسير الأرقام:</strong> ${data.explanation || ''}`;
+    ex.classList.add('on');
+
+    document.getElementById('cr-out').style.display = 'block';
+    document.getElementById('cr-out').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  } catch(e) {
+    alert('خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة مرة أخرى.');
+  }
+  btn.innerHTML = '🤖 استخراج التصنيف بالذكاء الاصطناعي';
+  btn.disabled = false;
+}
+
+function clrClassif() {
+  ['ct','ca','cs','cy','cp'].forEach(i => { const e = document.getElementById(i); if(e) e.value = ''; });
+  document.getElementById('cr-out').style.display = 'none';
+  document.getElementById('classif-explain').classList.remove('on');
+}
+function openDewey() {
+  window.open('https://www.oclc.org/en/dewey.html', '_blank');
+}
+function openLOC() {
+  const t = window._ct || v('ct') || '';
+  window.open(`https://catalog.loc.gov/vwebv/search?searchCode=TITL&searchType=1&recCount=25&sk=en_US&searchArg=${encodeURIComponent(t)}`, '_blank');
+}
+function openCutter() {
+  window.open('https://catalogingcalculator.com/', '_blank');
+}
+
+// ══ MARC TABS ══
+function mTab(id) {
+  document.querySelectorAll('.msub').forEach(e => e.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('#mtabs .tab').forEach(b => b.classList.remove('on'));
+  document.querySelector(`#mtabs .tab[onclick="mTab('${id}')"]`).classList.add('on');
+}
+
+// ══ MARC GENERATE ══
+function v(id) { return (document.getElementById(id) || { value:'' }).value.trim(); }
+function set(id, val) { const e = document.getElementById(id); if(e) e.textContent = val; }
+
+function rl(tag, ind, sub) {
+  const clean = sub.replace(/\$[a-z0-9]/g,'').replace(/\s+/g,' ').trim();
+  if (!clean) return '';
+  const colored = sub.replace(/\$([a-z0-9])/g,'<span style="color:#ffa657">$$$1</span>');
+  return `<div style="display:flex;gap:11px;padding:2px 0;border-bottom:1px solid #151b28"><span class="rtag">${tag}</span><span class="rind">${ind}</span><span class="rsub">${colored}</span></div>`;
+}
+
+function genMarc() {
+  let h = '';
+  const a = (tag,ind,sub) => { const l = rl(tag,ind,sub); if(l) h += l; };
+  if(v('f010')) a('010','  ',`$a ${v('f010')}`);
+  if(v('f015')) a('015','  ',`$a ${v('f015')}`);
+  if(v('f017')) a('017','  ',`$a ${v('f017')}`);
+  if(v('f020')) a('020','  ',`$a ${v('f020')}`);
+  if(v('f022')) a('022','0 ',`$a ${v('f022')}`);
+  if(v('f024')) a('024','1 ',`$a ${v('f024')}`);
+  if(v('f034')) a('034','1 ',`$a ${v('f034')}`);
+  if(v('f041a')) { let s=`$a ${v('f041a')}`; if(v('f041b'))s+=` $b ${v('f041b')}`; if(v('f041h'))s+=` $h ${v('f041h')}`; a('041','0 ',s); }
+  if(v('f043')) a('043','  ',`$a ${v('f043')}`);
+  if(v('f045')) a('045',' 1',`$b ${v('f045')}`);
+  if(v('f046k')) a('046','  ',`$k ${v('f046k')}${v('f046l')?' $l '+v('f046l'):''}`);
+  if(v('f050')) a('050',' 4',`$a ${v('f050')}`);
+  if(v('f082')) a('082','04',`$a ${v('f082')} $2 23`);
+  if(v('f090')) a('090','  ',`$a ${v('f090')}`);
+  if(v('f092')) a('092','  ',`$a ${v('f092')}`);
+  if(v('f100a')) { let s=`$a ${v('f100a')}`; if(v('f100d'))s+=` $d ${v('f100d')}`; if(v('f100q'))s+=` $q ${v('f100q')}`; s+=` $e ${v('f100e')||'مؤلف'}`; if(v('f100_4'))s+=` $4 ${v('f100_4')}`; a('100','1 ',s); }
+  if(v('f110a')) { let s=`$a ${v('f110a')}`; if(v('f110b'))s+=` $b ${v('f110b')}`; a('110','2 ',s); }
+  if(v('f111a')) { let s=`$a ${v('f111a')}`; if(v('f111d'))s+=` $d ${v('f111d')}`; if(v('f111c'))s+=` $c ${v('f111c')}`; a('111','2 ',s); }
+  if(v('f130a')) { let s=`$a ${v('f130a')}`; if(v('f130l'))s+=` $l ${v('f130l')}`; a('130','0 ',s); }
+  if(v('f240a')) { let s=`$a ${v('f240a')}`; if(v('f240l'))s+=` $l ${v('f240l')}`; a('240','10',s); }
+  if(v('f245a')) {
+    let s=`$a ${v('f245a')}`; if(v('f245b'))s+=` $b ${v('f245b')}`; s+=' /';
+    if(v('f245c'))s+=` $c ${v('f245c')}`; if(v('f245n'))s+=` $n ${v('f245n')}`; if(v('f245p'))s+=` $p ${v('f245p')}`;
+    a('245', v('f100a')||v('f110a')||v('f111a') ? '10':'00', s);
+  }
+  if(v('f246a')) { let s=v('f246i')?`$i ${v('f246i')} $a ${v('f246a')}`:`$a ${v('f246a')}`; a('246','1 ',s); }
+  if(v('f250a')) { let s=`$a ${v('f250a')}`; if(v('f250b'))s+=` $b ${v('f250b')}`; a('250','  ',s); }
+  if(v('f255')) a('255','  ',`$a ${v('f255')}`);
+  if(v('f264a')||v('f264b')||v('f264c')) { let s=''; if(v('f264a'))s+=`$a ${v('f264a')} `; if(v('f264b'))s+=`$b ${v('f264b')} `; if(v('f264c'))s+=`$c ${v('f264c')}`; a('264',' 1',s.trim()); }
+  if(v('f264c4')) a('264',' 4',`$c ${v('f264c4')}`);
+  if(v('f300a')) { let s=`$a ${v('f300a')}`; if(v('f300b'))s+=` $b ${v('f300b')}`; if(v('f300c'))s+=` $c ${v('f300c')}`; if(v('f300e'))s+=` $e ${v('f300e')}`; a('300','  ',s); }
+  a('336','  ',`$a ${document.getElementById('f336a').value} $b ${v('f336b')||'txt'} $2 rdacontent`);
+  a('337','  ',`$a ${document.getElementById('f337a').value} $b ${v('f337b')||'n'} $2 rdamedia`);
+  a('338','  ',`$a ${document.getElementById('f338a').value} $b ${v('f338b')||'nc'} $2 rdacarrier`);
+  if(v('f340a')) a('340','  ',`$a ${v('f340a')}`);
+  if(v('f490a')) { let s=`$a ${v('f490a')}`; if(v('f490v'))s+=` $v ${v('f490v')}`; if(v('f490x'))s+=` $x ${v('f490x')}`; a('490','1 ',s); }
+  [['f500','500','  '],['f501','501','  '],['f502','502','  '],['f504','504','  '],
+   ['f505','505','0 '],['f506','506','  '],['f507','507','  '],['f510','510','0 '],
+   ['f511','511','0 '],['f515','515','  '],['f516','516','  '],['f520','520','  '],
+   ['f521','521','  '],['f522','522','  '],['f525','525','  '],['f530','530','  '],
+   ['f533','533','  '],['f534','534','  '],['f535','535','1 '],['f540','540','  '],
+   ['f542','542','  '],['f546','546','  '],['f586','586','  '],['f758','758','  ']
+  ].forEach(([id,tag,ind]) => { if(v(id)) a(tag,ind,`$a ${v(id)}`); });
+  if(v('f600a')) { let s=`$a ${v('f600a')}`; if(v('f600x'))s+=` $x ${v('f600x')}`; if(v('f600v'))s+=` $v ${v('f600v')}`; a('600','10',s); }
+  if(v('f610a')) { let s=`$a ${v('f610a')}`; if(v('f610b'))s+=` $b ${v('f610b')}`; if(v('f610x'))s+=` $x ${v('f610x')}`; a('610','20',s); }
+  if(v('f611a')) { let s=`$a ${v('f611a')}`; if(v('f611d'))s+=` $d ${v('f611d')}`; if(v('f611c'))s+=` $c ${v('f611c')}`; a('611','20',s); }
+  if(v('f622')) a('622','  ',`$a ${v('f622')}`);
+  if(v('f650a')) { let s=`$a ${v('f650a')}`; if(v('f650x'))s+=` $x ${v('f650x')}`; if(v('f650y'))s+=` $y ${v('f650y')}`; if(v('f650z'))s+=` $z ${v('f650z')}`; a('650',' 7',s); }
+  if(v('f651a')) { let s=`$a ${v('f651a')}`; if(v('f651x'))s+=` $x ${v('f651x')}`; if(v('f651y'))s+=` $y ${v('f651y')}`; a('651',' 7',s); }
+  if(v('f700a')) { let s=`$a ${v('f700a')} $e ${v('f700e')||'مساهم'}`; if(v('f700_4'))s+=` $4 ${v('f700_4')}`; a('700','1 ',s); }
+  if(v('f710a')) { let s=`$a ${v('f710a')}`; if(v('f710e'))s+=` $e ${v('f710e')}`; a('710','2 ',s); }
+  if(v('f711a')) { let s=`$a ${v('f711a')}`; if(v('f711d'))s+=` $d ${v('f711d')}`; a('711','2 ',s); }
+  if(v('f720a')) { let s=`$a ${v('f720a')}`; if(v('f720e'))s+=` $e ${v('f720e')}`; a('720','  ',s); }
+  if(v('f730a')) a('730','0 ',`$a ${v('f730a')}`);
+  if(v('f740a')) a('740','02',`$a ${v('f740a')}`);
+  if(v('f773t')) { let s=`$t ${v('f773t')}`; if(v('f773g'))s+=` $g ${v('f773g')}`; a('773','0 ',s); }
+  if(v('f786t')) a('786','0 ',`$t ${v('f786t')}`);
+  if(v('f800a')) { let s=`$a ${v('f800a')}`; if(v('f800t'))s+=` $t ${v('f800t')}`; if(v('f800v'))s+=` $v ${v('f800v')}`; a('800','1 ',s); }
+  if(v('f810a')) { let s=`$a ${v('f810a')}`; if(v('f810t'))s+=` $t ${v('f810t')}`; a('810','2 ',s); }
+  if(v('f811a')) { let s=`$a ${v('f811a')}`; if(v('f811t'))s+=` $t ${v('f811t')}`; a('811','2 ',s); }
+  if(v('f830a')) { let s=`$a ${v('f830a')}`; if(v('f830v'))s+=` $v ${v('f830v')}`; a('830',' 0',s); }
+  if(v('f856u')) { let s=`$u ${v('f856u')}`; if(v('f856z'))s+=` $z ${v('f856z')}`; if(v('f856q'))s+=` $q ${v('f856q')}`; a('856','40',s); }
+  if (!h) h = '<span class="rcm">// لم يتم إدخال أي بيانات — يرجى ملء الحقول</span>';
+  document.getElementById('marc-body').innerHTML = h;
+  document.getElementById('marc-res').classList.add('on');
+  document.getElementById('marc-res').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function clrMarc() {
+  document.querySelectorAll('#marc input,#marc textarea').forEach(e => e.value = '');
+  document.getElementById('marc-res').classList.remove('on');
+}
+
+// ══ DUBLIN CORE ══
+const DCE = [
+  {n:1,name:'المنشئ (Creator)',rda:'1XX (100,110,111,130)',tag:'100',ind:'1 ',sf:'$a',nat:'mandatory',grp:'المسؤولية والملكية الفكرية',rdaf:'المدخل الرئيسي: المؤلف / المنشئ',id:'e1',ph:'اسم المنشئ / المؤلف'},
+  {n:2,name:'المساهم (Contributor)',rda:'7XX (700,710,711,730)',tag:'700',ind:'1 ',sf:'$a',nat:'optional',grp:'المسؤولية والملكية الفكرية',rdaf:'المداخل الإضافية',id:'e2',ph:'المحرر، المترجم، المساهم'},
+  {n:3,name:'العنوان (Title)',rda:'2XX (240,245,246)',tag:'245',ind:'10',sf:'$a',nat:'mandatory',grp:'المحتوى',rdaf:'العنوان وبيان المسؤولية',id:'e3',ph:'عنوان المصدر الرقمي'},
+  {n:4,name:'الناشر (Publisher)',rda:'264 $b',tag:'264',ind:' 1',sf:'$b',nat:'optional',grp:'المسؤولية',rdaf:'بيانات النشر: الناشر',id:'e4',ph:'اسم الناشر أو الجهة المنشئة'},
+  {n:5,name:'التاريخ (Date)',rda:'264 $c',tag:'264',ind:' 1',sf:'$c',nat:'mandatory',grp:'الإصدار',rdaf:'بيانات النشر: تاريخ النشر',id:'e5',ph:'YYYY-MM-DD أو YYYY'},
+  {n:6,name:'الوصف (Description)',rda:'505, 520',tag:'520',ind:'  ',sf:'$a',nat:'mandatory',grp:'المحتوى',rdaf:'ملاحظة الملخص / المستخلص',id:'e6',ph:'وصف مفصل لموضوع ومحتوى المصدر'},
+  {n:7,name:'الموضوع (Subject)',rda:'6XX (600,610,611,650) — 0XX (050,082)',tag:'650',ind:' 7',sf:'$a',nat:'mandatory',grp:'المحتوى',rdaf:'المداخل الموضوعية وأرقام التصنيف',id:'e7',ph:'الكلمات المفتاحية ورؤوس الموضوعات'},
+  {n:8,name:'التغطية (Coverage)',rda:'043, 046, 651, 6XX $y',tag:'651',ind:' 7',sf:'$a',nat:'mandatory',grp:'المحتوى',rdaf:'رأس الموضوع الجغرافي والتفريع الزمني',id:'e8',ph:'النطاق الجغرافي أو الزمني للمحتوى'},
+  {n:9,name:'النوع (Type)',rda:'300 (336,337,338), type',tag:'336',ind:'  ',sf:'$a',nat:'optional',grp:'الإصدار',rdaf:'الوصف المادي، الحقل الثابت: النوع',id:'e9',ph:'Text | Image | Sound | Dataset'},
+  {n:10,name:'الصيغة (Format)',rda:'300, 340, 533, 856$q, Form',tag:'856',ind:'40',sf:'$q',nat:'mandatory',grp:'الإصدار',rdaf:'الوصف المادي والشكل',id:'e10',ph:'text/html | application/pdf | image/jpeg'},
+  {n:11,name:'مواصفات الرقمنة',rda:'340',tag:'340',ind:'  ',sf:'$a',nat:'mandatory',grp:'العناصر الإضافية',rdaf:'الوسيط المادي ومواصفات الرقمنة',id:'e11',ph:'الدقة، عمق اللون، نسبة الضغط'},
+  {n:12,name:'المصدر (Source)',rda:'010, 020, 022, 024, 534$t, 786$t',tag:'020',ind:'  ',sf:'$a',nat:'mandatory',grp:'المحتوى',rdaf:'ردمك، ردمد، رقم الكونغرس',id:'e12',ph:'ISBN، ISSN، رقم مكتبة الكونغرس، أو عنوان المصدر الأصلي'},
+  {n:13,name:'معرف المصدر (Identifier)',rda:'010, 020, 022, 024, 758',tag:'856',ind:'40',sf:'$u',nat:'mandatory',grp:'المحتوى',rdaf:'URL، ردمك، ردمد، رقم الاستدعاء',id:'e13',ph:'https://... أو ISBN 978-...'},
+  {n:14,name:'العلاقة (Relation)',rda:'264$b، 773، 786، 787',tag:'787',ind:'0 ',sf:'$t',nat:'mandatory',grp:'المحتوى',rdaf:'العلاقات الببليوغرافية',id:'e14',ph:'ارتباط بموارد أخرى ذات صلة'},
+  {n:15,name:'الحقوق (Rights)',rda:'540$a$d، 506$a$d، 542$d',tag:'540',ind:'  ',sf:'$a',nat:'mandatory',grp:'الملكية الفكرية',rdaf:'حقوق الملكية والاستخدام',id:'e15',ph:'Creative Commons BY 4.0 | All Rights Reserved'}
+];
+
+let dcBuilt = false;
+function buildDC() {
+  if (dcBuilt) return; dcBuilt = true;
+  document.getElementById('dc-list').innerHTML = DCE.map(e => `
+  <div class="dci">
+    <div class="dch" onclick="tgl('b${e.id}')">
+      <div class="dcn">${e.n}</div>
+      <div class="dcname">${e.name}</div>
+      <div class="dctag">${e.rda}</div>
+      <span class="dcnat ${e.nat==='mandatory'?'dcm':'dco'}">${e.nat==='mandatory'?'إجباري':'اختياري'}</span>
+    </div>
+    <div class="dcb" id="b${e.id}">
+      <div class="dcmeta">
+        <div><strong>وفق RDA</strong>${e.rdaf}</div>
+        <div><strong>الانتماء</strong>${e.grp}</div>
+        <div><strong>تاج MARC21</strong><span style="direction:ltr;font-family:monospace">${e.tag} ${e.ind} ${e.sf}</span></div>
+      </div>
+      <div class="fg"><label>القيمة</label><input type="text" id="${e.id}" placeholder="${e.ph}"/></div>
+    </div>
+  </div>`).join('');
+}
+
+function tgl(id) { document.getElementById(id).classList.toggle('on'); }
+
+async function fetchDC() {
+  const url = v('dc-url');
+  if (!url) { alert('الرجاء إدخال رابط صحيح'); return; }
+  const btn = document.getElementById('dcfbtn');
+  const st = document.getElementById('dc-st');
+  btn.innerHTML = '<span class="spin"></span> جاري الاستخراج...';
+  btn.disabled = true;
+  st.style.display = 'block';
+  st.style.background = 'rgba(26,155,138,.08)';
+  st.style.color = 'var(--teal2)';
+  st.style.border = '1px solid rgba(26,155,138,.2)';
+  st.textContent = '⏳ يتم تحليل الرابط بالذكاء الاصطناعي...';
+
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const domain = (() => { try { return new URL(url).hostname.replace('www.',''); } catch(e){ return url; } })();
+
+    const prompt = `أنت خبير في توثيق مصادر الإنترنت وفق معيار دبلن كور (Dublin Core).
+الرابط المطلوب توثيقه: ${url}
+اسم النطاق: ${domain}
+تاريخ اليوم: ${today}
+
+قم باستنتاج جميع المعلومات من الرابط واسم النطاق وأعطني جميع العناصر الـ 15 لدبلن كور بالشكل التالي حرفياً (لا تترك أي عنصر فارغاً):
+
+DC_CREATOR: [اسم المؤلف أو المنشئ]
+DC_CONTRIBUTOR: [المساهمون إن وجدوا أو "غير محدد"]
+DC_TITLE: [عنوان المصدر مستنتج من الرابط]
+DC_PUBLISHER: [الناشر مستنتج من اسم النطاق ${domain}]
+DC_DATE: [${today}]
+DC_DESCRIPTION: [وصف موجز من 2-3 جمل]
+DC_SUBJECT: [3-5 كلمات مفتاحية]
+DC_COVERAGE: [التغطية الجغرافية أو الزمنية]
+DC_TYPE: [text]
+DC_FORMAT: [text/html]
+DC_DIGITIZATION: [دقة عالية، نص رقمي HTML]
+DC_SOURCE: [${url}]
+DC_IDENTIFIER: [${url}]
+DC_RELATION: [مصادر ذات صلة من نفس الموقع ${domain}]
+DC_RIGHTS: [جميع الحقوق محفوظة لـ ${domain} © ${today.split('-')[0]}]`;
+
+    const res = await callClaude(prompt, "أنت خبير في توثيق مصادر الإنترنت وعناصر دبلن كور الخمسة عشر. تستنتج المعلومات بذكاء من الروابط. لا تترك أي حقل فارغاً أبداً.");
+
+    const ex = (key) => {
+      const m = res.match(new RegExp(`DC_${key}:\\s*(.+?)(?=\\nDC_|$)`, 's'));
+      return m ? m[1].replace(/\[|\]/g,'').trim() : '';
+    };
+
+    const map = {
+      e1: ex('CREATOR'), e2: ex('CONTRIBUTOR'), e3: ex('TITLE'),
+      e4: ex('PUBLISHER'), e5: ex('DATE') || today, e6: ex('DESCRIPTION'),
+      e7: ex('SUBJECT'), e8: ex('COVERAGE'), e9: ex('TYPE') || 'text',
+      e10: ex('FORMAT') || 'text/html', e11: ex('DIGITIZATION'),
+      e12: ex('SOURCE') || url, e13: ex('IDENTIFIER') || url,
+      e14: ex('RELATION'), e15: ex('RIGHTS'),
+    };
+
+    Object.entries(map).forEach(([id, val]) => {
+      if (val && val !== 'غير محدد') {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      }
+    });
+
+    DCE.forEach(e => document.getElementById('b' + e.id).classList.add('on'));
+    const filled = Object.values(map).filter(v => v && v !== 'غير محدد').length;
+    st.textContent = `✅ تم ملء ${filled} من أصل 15 عنصر بالذكاء الاصطناعي! راجع الحقول وعدّل ما يلزم.`;
+  } catch(e) {
+    st.style.background = 'rgba(201,64,64,.07)';
+    st.style.color = '#f08080';
+    st.style.border = '1px solid rgba(201,64,64,.2)';
+    st.textContent = '❌ خطأ في الاتصال بالذكاء الاصطناعي. أدخل البيانات يدوياً.';
+    DCE.forEach(el => document.getElementById('b' + el.id).classList.add('on'));
+  }
+  btn.innerHTML = '🤖 استخراج البيانات';
+  btn.disabled = false;
+}
+
+function genDC() {
+  let h = '';
+  DCE.forEach(e => {
+    const val = document.getElementById(e.id)?.value?.trim();
+    if (val) {
+      h += `<div style="color:var(--muted);font-size:10.5px;padding:4px 0 1px">// DC ${e.n}: ${e.name.split('(')[0].trim()}</div>`;
+      h += rl(e.tag, e.ind, `${e.sf} ${val}`);
+    }
+  });
+  if (!h) h = '<span class="rcm">// لم يتم إدخال أي بيانات</span>';
+  document.getElementById('dc-body').innerHTML = h;
+  document.getElementById('dc-res').classList.add('on');
+}
+
+function clrDC() {
+  DCE.forEach(e => { const el = document.getElementById(e.id); if(el) el.value = ''; });
+  document.getElementById('dc-url').value = '';
+  document.getElementById('dc-st').style.display = 'none';
+  document.getElementById('dc-res').classList.remove('on');
+}
+
+// ══ SEARCH ══
+function getSearchQuery() {
+  return { t: v('sq'), au: v('sau'), isbn: v('sisbn') };
+}
+
+function buildURL(lib, t, au, isbn) {
+  const q = isbn || t || au;
+  if (!q) return null;
+  if (lib === 'oclc') return `https://www.worldcat.org/search?q=${encodeURIComponent(q)}`;
+  if (lib === 'loc') {
+    if (isbn) return `https://catalog.loc.gov/vwebv/search?searchCode=ISBD&searchType=1&recCount=25&sk=en_US&searchArg=${encodeURIComponent(isbn)}`;
+    if (t) return `https://catalog.loc.gov/vwebv/search?searchCode=TITL&searchType=1&recCount=25&sk=en_US&searchArg=${encodeURIComponent(t)}`;
+    return `https://catalog.loc.gov/vwebv/search?searchCode=PAUT&searchType=1&recCount=25&sk=en_US&searchArg=${encodeURIComponent(au)}`;
+  }
+  if (lib === 'qatar') return `https://www.qnl.qa/ar/research/online-catalog?keywords=${encodeURIComponent(q)}`;
+  if (lib === 'jordan') return `https://ipac.nll.gov.jo/ipac20/ipac.jsp?session=&menu=search&aspect=basic_search&npp=10&ipp=20&term=${encodeURIComponent(q)}&index=.GW&oper=AND&sort=&menu=search&aspect=basic_search`;
+  return null;
+}
+
+function sLib(lib) {
+  const { t, au, isbn } = getSearchQuery();
+  if (!t && !au && !isbn) { alert('الرجاء إدخال عنوان أو مؤلف أو ISBN'); return; }
+  const url = buildURL(lib, t, au, isbn);
+  if (url) window.open(url, '_blank');
+}
+
+function sAll() {
+  const { t, au, isbn } = getSearchQuery();
+  if (!t && !au && !isbn) { alert('الرجاء إدخال عنوان أو مؤلف أو ISBN'); return; }
+  ['oclc','loc','qatar','jordan'].forEach((lib, i) => {
+    const url = buildURL(lib, t, au, isbn);
+    if (url) setTimeout(() => window.open(url, '_blank'), i * 300);
+  });
+}
+
+// ══ TRANSLATE ══
+const GL = [
+  {ar:'الفهرسة',en:'Cataloging',fr:'Catalogage',de:'Katalogisierung',es:'Catalogación',tr:'Kataloglama'},
+  {ar:'التصنيف',en:'Classification',fr:'Classification',de:'Klassifikation',es:'Clasificación',tr:'Sınıflandırma'},
+  {ar:'رأس الموضوع',en:'Subject Heading',fr:'Vedette-matière',de:'Sachbegriff',es:'Encabezamiento de materia',tr:'Konu Başlığı'},
+  {ar:'المدخل الرئيسي',en:'Main Entry',fr:'Entrée principale',de:'Haupteintrag',es:'Entrada principal',tr:'Ana Giriş'},
+  {ar:'المدخل الإضافي',en:'Added Entry',fr:'Entrée secondaire',de:'Nebeneintrag',es:'Entrada secundaria',tr:'Ek Giriş'},
+  {ar:'رقم الاستدعاء',en:'Call Number',fr:'Cote',de:'Signatur',es:'Número de llamada',tr:'Çağrı Numarası'},
+  {ar:'كتر المؤلف',en:'Cutter Number',fr:'Numéro Cutter',de:'Cutter-Nummer',es:'Número Cutter',tr:'Cutter Numarası'},
+  {ar:'التسجيلة الببليوغرافية',en:'Bibliographic Record',fr:'Notice bibliographique',de:'Bibliografischer Datensatz',es:'Registro bibliográfico',tr:'Bibliyografik Kayıt'},
+  {ar:'الوصف المادي',en:'Physical Description',fr:'Description physique',de:'Physische Beschreibung',es:'Descripción física',tr:'Fiziksel Tanımlama'},
+  {ar:'بيان المسؤولية',en:'Statement of Responsibility',fr:'Mention de responsabilité',de:'Verantwortlichkeitsangabe',es:'Mención de responsabilidad',tr:'Sorumluluk Bildirimi'},
+  {ar:'قائمة الضبط',en:'Authority File',fr:'Fichier d\'autorité',de:'Normdatei',es:'Archivo de autoridad',tr:'Otorite Dosyası'},
+  {ar:'الفهرس الموحد',en:'Union Catalog',fr:'Catalogue collectif',de:'Verbundkatalog',es:'Catálogo colectivo',tr:'Birleşik Katalog'},
+  {ar:'ضبط الاستناد',en:'Authority Control',fr:'Contrôle d\'autorité',de:'Normdatenkontrolle',es:'Control de autoridad',tr:'Otorite Kontrolü'},
+  {ar:'البيانات الوصفية',en:'Metadata',fr:'Métadonnées',de:'Metadaten',es:'Metadatos',tr:'Meta Veri'},
+  {ar:'الحقل الفرعي',en:'Subfield',fr:'Sous-zone',de:'Unterfeld',es:'Subcampo',tr:'Alt Alan'},
+  {ar:'المؤشر',en:'Indicator',fr:'Indicateur',de:'Indikator',es:'Indicador',tr:'Gösterge'},
+  {ar:'التاج',en:'Tag',fr:'Étiquette',de:'Tag',es:'Etiqueta',tr:'Etiket'},
+  {ar:'الفهرس',en:'Catalog',fr:'Catalogue',de:'Katalog',es:'Catálogo',tr:'Katalog'},
+  {ar:'المؤلف',en:'Author',fr:'Auteur',de:'Autor',es:'Autor',tr:'Yazar'},
+  {ar:'العنوان',en:'Title',fr:'Titre',de:'Titel',es:'Título',tr:'Başlık'},
+  {ar:'الناشر',en:'Publisher',fr:'Éditeur',de:'Verleger',es:'Editor',tr:'Yayıncı'},
+  {ar:'تاريخ النشر',en:'Publication Date',fr:'Date de publication',de:'Erscheinungsdatum',es:'Fecha de publicación',tr:'Yayın Tarihi'},
+  {ar:'الطبعة',en:'Edition',fr:'Édition',de:'Ausgabe',es:'Edición',tr:'Baskı'},
+  {ar:'ردمك',en:'ISBN',fr:'ISBN',de:'ISBN',es:'ISBN',tr:'ISBN'},
+  {ar:'ردمد',en:'ISSN',fr:'ISSN',de:'ISSN',es:'ISSN',tr:'ISSN'},
+  {ar:'مكتبة رقمية',en:'Digital Library',fr:'Bibliothèque numérique',de:'Digitale Bibliothek',es:'Biblioteca digital',tr:'Dijital Kütüphane'},
+  {ar:'أمين المكتبة',en:'Librarian',fr:'Bibliothécaire',de:'Bibliothekar',es:'Bibliotecario',tr:'Kütüphaneci'},
+  {ar:'علم المكتبات',en:'Library Science',fr:'Bibliothéconomie',de:'Bibliothekswissenschaft',es:'Biblioteconomía',tr:'Kütüphane Bilimi'},
+  {ar:'الببليوغرافيا',en:'Bibliography',fr:'Bibliographie',de:'Bibliografie',es:'Bibliografía',tr:'Kaynakça'},
+  {ar:'التسجيلة الاستنادية',en:'Authority Record',fr:'Notice d\'autorité',de:'Normdatensatz',es:'Registro de autoridad',tr:'Otorite Kaydı'},
+  {ar:'المورد الرقمي',en:'Digital Resource',fr:'Ressource numérique',de:'Digitale Ressource',es:'Recurso digital',tr:'Dijital Kaynak'},
+  {ar:'الأرشيف',en:'Archive',fr:'Archive',de:'Archiv',es:'Archivo',tr:'Arşiv'},
+  {ar:'الوثيقة',en:'Document',fr:'Document',de:'Dokument',es:'Documento',tr:'Belge'},
+  {ar:'الفهرسة الآلية',en:'Automated Cataloging',fr:'Catalogage automatisé',de:'Automatisierte Katalogisierung',es:'Catalogación automatizada',tr:'Otomatik Kataloglama'},
+  {ar:'استرجاع المعلومات',en:'Information Retrieval',fr:'Recherche d\'information',de:'Informationsretrieval',es:'Recuperación de información',tr:'Bilgi Erişim'},
+  {ar:'إدارة المعلومات',en:'Information Management',fr:'Gestion de l\'information',de:'Informationsmanagement',es:'Gestión de la información',tr:'Bilgi Yönetimi'},
+  {ar:'رقم تصنيف ديوي',en:'Dewey Number',fr:'Cote Dewey',de:'Dewey-Nummer',es:'Número Dewey',tr:'Dewey Numarası'},
+  {ar:'الخدمة المرجعية',en:'Reference Service',fr:'Service de référence',de:'Auskunftsdienst',es:'Servicio de referencia',tr:'Referans Hizmeti'},
+  {ar:'نظام المكتبات',en:'Library System',fr:'Système de bibliothèque',de:'Bibliothekssystem',es:'Sistema de biblioteca',tr:'Kütüphane Sistemi'},
+];
+
+function renderG(data) {
+  const to = document.getElementById('tto')?.value || 'en';
+  const src = data || GL;
+  document.getElementById('gg').innerHTML = src.map(t => `
+  <div class="gi" onclick="setGT('${t.ar}')">
+    <span class="gar">${t.ar}</span>
+    <span class="gen">${t[to] || t.en}</span>
+  </div>`).join('');
+}
+
+function filterG() {
+  const q = document.getElementById('gs').value.trim().toLowerCase();
+  renderG(q ? GL.filter(t => t.ar.includes(q) || Object.values(t).some(x => String(x).toLowerCase().includes(q))) : GL);
+}
+
+function setGT(ar) { document.getElementById('t-in').value = ar; doTranslate(); }
+
+function swapT() {
+  const f = document.getElementById('tfr'), t = document.getElementById('tto');
+  [f.value, t.value] = [t.value, f.value];
+  const i = document.getElementById('t-in').value, o = document.getElementById('t-out').value;
+  document.getElementById('t-in').value = o;
+  document.getElementById('t-out').value = i;
+  renderG();
+}
+
+async function doTranslate() {
+  const text = document.getElementById('t-in').value.trim();
+  const from = document.getElementById('tfr').value;
+  const to = document.getElementById('tto').value;
+  if (!text) { document.getElementById('t-out').value = ''; return; }
+
+  // Try glossary first
+  const found = GL.find(t => {
+    if (from === 'ar') return t.ar === text;
+    return t[from]?.toLowerCase() === text.toLowerCase();
+  });
+  if (found && found[to]) { document.getElementById('t-out').value = found[to]; return; }
+
+  // Use AI
+  const btn = document.getElementById('trans-btn');
+  btn.innerHTML = '<span class="spin"></span> جاري الترجمة...';
+  btn.disabled = true;
+  try {
+    const langNames = { ar:'Arabic', en:'English', fr:'French', de:'German', es:'Spanish', tr:'Turkish' };
+    const prompt = `Translate the following text from ${langNames[from]} to ${langNames[to]}. Library and information science context. Give only the translation, nothing else.\nText: ${text}`;
+    const res = await callClaude(prompt, `You are a professional translator specialized in library and information science. Translate accurately from ${langNames[from]} to ${langNames[to]}.`);
+    document.getElementById('t-out').value = res.trim();
+  } catch(e) {
+    document.getElementById('t-out').value = 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.';
+  }
+  btn.innerHTML = '🌍 ترجمة بالذكاء الاصطناعي';
+  btn.disabled = false;
+}
+
+// ══ NOTEPAD ══
+function initNP() {
+  const e = document.getElementById('npe');
+  if (!e.value) e.value = `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>صفحتي</title>\n  <style>\n    body { font-family: Arial, sans-serif; padding: 24px; }\n    h1 { color: #1a9b8a; }\n  </style>\n</head>\n<body>\n  <h1>مرحباً بك</h1>\n  <p>صفحة ويب مُنشأة من منصة علم المكتبات.</p>\n</body>\n</html>`;
+}
+
+function ins(code) {
+  const t = document.getElementById('npe');
+  const s = t.selectionStart;
+  const dec = code.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
+  t.value = t.value.slice(0,s) + dec + t.value.slice(t.selectionEnd);
+  t.selectionStart = t.selectionEnd = s + dec.length;
+  t.focus();
+}
+
+function prvHTML() {
+  document.getElementById('np-prv').style.display = 'block';
+  document.getElementById('np-fr').srcdoc = document.getElementById('npe').value;
+  document.getElementById('np-prv').scrollIntoView({ behavior:'smooth' });
+}
+
+function dlHTML() {
+  const b = new Blob([document.getElementById('npe').value], { type:'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'page.html';
+  a.click();
+}
+
+// ══ WINISIS ══
+const FDTD = [
+  {t:'100',n:'TITLE',ty:'0',r:'NR'},{t:'200',n:'AUTHOR',ty:'0',r:'R'},
+  {t:'210',n:'ADDED_AUTHOR',ty:'0',r:'R'},{t:'300',n:'PUBLISHER',ty:'0',r:'NR'},
+  {t:'310',n:'PLACE',ty:'0',r:'NR'},{t:'400',n:'YEAR',ty:'0',r:'NR'},
+  {t:'500',n:'SUBJECT',ty:'0',r:'R'},{t:'600',n:'NOTES',ty:'1',r:'NR'},
+  {t:'700',n:'ISBN',ty:'0',r:'NR'},{t:'800',n:'CALL_NUMBER',ty:'0',r:'NR'},
+];
+
+function initFdt() {
+  if (document.getElementById('fdt').children.length > 0) return;
+  FDTD.forEach(f => addFdt(f));
+}
+
+function addFdt(d) {
+  const c = document.getElementById('fdt');
+  const div = document.createElement('div');
+  div.className = 'fdtr';
+  div.innerHTML = `<input value="${d?.t||''}" placeholder="100" class="ltr" style="text-align:center;font-weight:700;color:var(--teal2)"/>
+    <input value="${d?.n||''}" placeholder="FIELD_NAME" class="ltr"/>
+    <select style="font-size:11.5px">
+      <option value="0" ${d?.ty==='0'?'selected':''}>Alphanumeric (0)</option>
+      <option value="1" ${d?.ty==='1'?'selected':''}>Alphabetic (1)</option>
+      <option value="2" ${d?.ty==='2'?'selected':''}>Numeric (2)</option>
+      <option value="3" ${d?.ty==='3'?'selected':''}>Pattern (3)</option>
+    </select>
+    <select style="font-size:11.5px">
+      <option value="NR" ${d?.r==='NR'?'selected':''}>غير متكرر (NR)</option>
+      <option value="R" ${d?.r==='R'?'selected':''}>متكرر (R)</option>
+    </select>
+    <button onclick="this.parentElement.remove()" style="background:var(--red);border:none;color:#fff;border-radius:4px;cursor:pointer;font-size:11px;padding:3px 7px">✕</button>`;
+  c.appendChild(div);
+}
+
+function genWin() {
+  const db = (document.getElementById('dbn').value || 'MYDB').toUpperCase();
+  const rows = document.querySelectorAll('#fdt .fdtr');
+  let fdt = `* FDT - ${db}\n`, fst = `* FST - ${db}\n`, pft = `* PFT - ${db}\n`;
+  rows.forEach(r => {
+    const ins = r.querySelectorAll('input,select');
+    const t=ins[0].value.trim(), n=ins[1].value.trim(), ty=ins[2].value, rep=ins[3].value;
+    if (t && n) {
+      fdt += `${t.padEnd(6)} ${n.padEnd(22)} ${ty} ${rep}\n`;
+      fst += `${t} 0 v${t}\n`;
+      if (t==='100') pft += `'العنوان: 'v${t}/\n`;
+      else if (['200','210'].includes(t)) pft += `'المؤلف: 'v${t}/\n`;
+      else if (t==='500') pft += `'الموضوع: 'v${t}/\n`;
+    }
+  });
+  document.getElementById('win-body').innerHTML = `
+<div style="color:#ffa657;margin-bottom:5px">── FDT ──</div>
+<pre style="color:#c0c8de;white-space:pre-wrap;font-size:12px">${fdt}</pre>
+<div style="color:#ffa657;margin:9px 0 5px">── FST ──</div>
+<pre style="color:#c0c8de;white-space:pre-wrap;font-size:12px">${fst}</pre>
+<div style="color:#ffa657;margin:9px 0 5px">── PFT ──</div>
+<pre style="color:#c0c8de;white-space:pre-wrap;font-size:12px">${pft}</pre>`;
+  document.getElementById('win-res').classList.add('on');
+}
+
+// ══ ASK ══
+async function sendQ() {
+  const inp = document.getElementById('qi');
+  const q = inp.value.trim();
+  if (!q) return;
+  addM(q, 'u');
+  inp.value = '';
+  const ld = document.createElement('div');
+  ld.className = 'msg ma';
+  ld.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+  document.getElementById('cmsg').appendChild(ld);
+  document.getElementById('cmsg').scrollTop = 9999;
+  try {
+    const res = await callClaude(q, "أنت خبير متخصص في علم المكتبات والمعلومات، الفهرسة والتصنيف، قواعد RDA، تاجات MARC21، عناصر دبلن كور، تصنيف ديوي العشري، تصنيف مكتبة الكونغرس، وبرنامج WinISIS. أجب بالعربية بشكل واضح ومفصّل ودقيق.");
+    ld.remove();
+    addM(res.replace(/\n/g,'<br>'), 'a');
+  } catch(e) {
+    ld.remove();
+    addM('خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة مرة أخرى.', 'a');
+  }
+}
+
+function askQ(q) { document.getElementById('qi').value = q; sendQ(); }
+
+function addM(t, type) {
+  const d = document.createElement('div');
+  d.className = `msg m${type}`;
+  d.innerHTML = t;
+  document.getElementById('cmsg').appendChild(d);
+  document.getElementById('cmsg').scrollTop = 9999;
+}
+
+// ══ UTILS ══
+function cpTxt(id) {
+  const txt = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt)
+    .then(() => alert('✅ تم النسخ إلى الحافظة'))
+    .catch(() => {
+      const a = document.createElement('textarea');
+      a.value = txt;
+      document.body.appendChild(a);
+      a.select();
+      document.execCommand('copy');
+      document.body.removeChild(a);
+      alert('✅ تم النسخ');
+    });
+}
+
+// ══ INIT ══
+window.addEventListener('DOMContentLoaded', () => {
+  buildDC();
+  renderG();
+  initFdt();
+  initNP();
+  // Show API key status
+  const key = getApiKey();
+  const statusEl = document.getElementById('api-key-status');
+  if (key && statusEl) {
+    statusEl.textContent = '🔑 مفتاح API محفوظ ✅';
+    statusEl.style.color = 'var(--teal2)';
+  }
+  // Show modal on first visit if no key
+  if (!key) {
+    setTimeout(() => showApiKeyModal(), 600);
+  }
+});
+
+</script>
+</body>
+</html>
